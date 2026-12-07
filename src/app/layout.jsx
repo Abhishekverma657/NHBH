@@ -36,6 +36,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={plusJakarta.variable}>
+      <head>
+        <link rel="preload" as="video" href="/videos/hero.mp4" type="video/mp4" />
+      </head>
       <body className="min-h-screen flex flex-col bg-white text-slate-900">
         <MotionProvider>
           <ScrollProgressBar />

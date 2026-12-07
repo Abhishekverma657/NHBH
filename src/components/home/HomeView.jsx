@@ -215,6 +215,7 @@ export default function HomeView() {
   const [specFilter, setSpecFilter] = useState('All');
   const [activeTech, setActiveTech] = useState(0);
   const [docFilter, setDocFilter] = useState('all');
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     fetchPublicHome()
@@ -270,15 +271,22 @@ export default function HomeView() {
 
   return (
     <div>
-      {/* 1. CRYSTAL-CLEAR UNOBSTRUCTED VIDEO HERO (FIXED CONSISTENT HEIGHT) */}
-      <section className="relative w-full h-[440px] sm:h-[520px] lg:h-[600px] overflow-hidden bg-slate-950">
+      {/* 1. CRYSTAL-CLEAR UNOBSTRUCTED VIDEO HERO (FIXED CONSISTENT HEIGHT, NO POSTER FLASH) */}
+      <section
+        className="relative w-full h-[440px] sm:h-[520px] lg:h-[600px] overflow-hidden"
+        style={{ backgroundColor: 'var(--nhbh-primary-dark)' }}
+      >
         <video
           autoPlay
           muted
           loop
           playsInline
-          poster={siteConfig.hero.posterUrl}
-          className="absolute inset-0 w-full h-full object-cover"
+          preload="auto"
+          onCanPlay={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+            videoReady ? 'opacity-100' : 'opacity-0'
+          }`}
         >
           <source src={siteConfig.hero.videoUrl} type="video/mp4" />
           <source src={siteConfig.hero.fallbackVideoUrl} type="video/quicktime" />
