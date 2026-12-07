@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  /* Refined Medical Luxury Palette */
+  --nhbh-primary: #0F2942;
+  --nhbh-primary-dark: #091A2C;
+  --nhbh-primary-light: #1E4976;
+  --nhbh-accent: #DC2626;
+  --nhbh-accent-dark: #B91C1C;
+  --nhbh-teal: #0D9488;
+  --nhbh-surface: #F4F7FB;
+  --nhbh-ink: #0F172A;
+  --nhbh-muted: #475569;
+  --nhbh-border: #E2E8F0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--nhbh-ink);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.nhbh-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Subtle medical grid texture for advanced clinical sections */
+.nhbh-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 41, 66, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 41, 66, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.nhbh-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.22);
+  }
+}
+
+.nhbh-live-dot {
+  animation: subtlePulse 1.9s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes ecgDraw {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.nhbh-ecg-line {
+  stroke-dasharray: 240;
+  animation: ecgDraw 3.2s linear infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nhbh-primary);
+}
