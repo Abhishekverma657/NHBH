@@ -269,11 +269,106 @@ export default function HomeView() {
   const currentTechSpec = TECH_SPECS[activeTech] || TECH_SPECS[0];
   const statsList = liveSettings?.stats?.length ? liveSettings.stats : siteConfig.stats;
 
+  const callbackCard = (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, ease: EASE_FLUID }}
+      className="w-full lg:w-[390px] rounded-3xl p-5 sm:p-6 text-slate-900 shadow-[0_20px_50px_rgba(15,41,66,0.18)] border border-white/50 ring-1 ring-inset ring-white/40 bg-[#F4F7FB]/65 backdrop-blur-2xl"
+    >
+      <AnimatePresence mode="wait">
+        {submitted ? (
+          <motion.div
+            key="submitted"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.3, ease: EASE_FLUID }}
+            className="py-8 text-center space-y-2"
+          >
+            <CheckCircle2 size={38} className="mx-auto text-emerald-500" />
+            <p className="font-bold text-sm sm:text-base text-slate-900">
+              Callback Scheduled! Our team will get back to you soon.
+            </p>
+          </motion.div>
+        ) : (
+          <motion.form
+            key="form"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onSubmit={handleCallbackSubmit}
+            className="space-y-3.5"
+          >
+            {/* Card Header */}
+            <div className="flex items-center gap-3.5 pb-3 border-b border-slate-900/10">
+              <div
+                className="w-11 h-11 rounded-full flex items-center justify-center text-white shrink-0 shadow-md"
+                style={{ background: 'var(--nhbh-accent)' }}
+              >
+                <PhoneCall size={19} />
+              </div>
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold leading-tight flex items-center gap-1.5 text-[var(--nhbh-primary)]">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 nhbh-live-dot" />
+                  <span>Request a Call-back</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500">
+                  Our team will get back to you soon.
+                </p>
+              </div>
+            </div>
+
+            <div className="relative">
+              <User
+                size={16}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+              />
+              <input
+                type="text"
+                required
+                placeholder="Full Name"
+                value={callbackForm.name}
+                onChange={(e) => setCallbackForm({ ...callbackForm, name: e.target.value })}
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/55 backdrop-blur-md border border-white/60 text-slate-900 placeholder-slate-600 text-sm font-medium focus:outline-none focus:bg-white/85 focus:border-[var(--nhbh-primary)] transition-colors"
+              />
+            </div>
+
+            <div className="relative">
+              <Phone
+                size={16}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+              />
+              <input
+                type="tel"
+                required
+                minLength={10}
+                placeholder="Phone Number"
+                value={callbackForm.phone}
+                onChange={(e) => setCallbackForm({ ...callbackForm, phone: e.target.value })}
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/55 backdrop-blur-md border border-white/60 text-slate-900 placeholder-slate-600 text-sm font-medium focus:outline-none focus:bg-white/85 focus:border-[var(--nhbh-primary)] transition-colors"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3.5 px-5 rounded-full font-extrabold text-sm text-white shadow-lg hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+              style={{ background: 'var(--nhbh-accent)' }}
+            >
+              <PhoneCall size={16} />
+              <span>Request Call-back</span>
+            </button>
+          </motion.form>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+
   return (
     <div>
-      {/* 1. CRYSTAL-CLEAR UNOBSTRUCTED VIDEO HERO (FIXED CONSISTENT HEIGHT, NO POSTER FLASH) */}
+      {/* 1. CRYSTAL-CLEAR VIDEO HERO WITH LEFT-OVERLAY FORM ON DESKTOP */}
       <section
-        className="relative w-full h-[440px] sm:h-[520px] lg:h-[600px] overflow-hidden"
+        className="relative w-full h-[320px] sm:h-[400px] lg:h-[560px] overflow-hidden"
         style={{ backgroundColor: 'var(--nhbh-primary-dark)' }}
       >
         <video
@@ -292,95 +387,29 @@ export default function HomeView() {
           <source src={siteConfig.hero.fallbackVideoUrl} type="video/quicktime" />
         </video>
 
-        {/* Subtle bottom-edge gradient ONLY so the video stays 100% clear & bright */}
+        {/* Subtle left/bottom vignette */}
         <div
-          className="absolute inset-x-0 bottom-0 h-1/2 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to top, rgba(9, 26, 44, 0.90) 0%, rgba(9, 26, 44, 0.38) 55%, transparent 100%)',
+              'linear-gradient(to right, rgba(9, 26, 44, 0.45) 0%, transparent 55%)',
           }}
         />
 
-        {/* Bottom-Aligned Hero Headline, CTAs & Live Telemetry Pill */}
-        <div className="nhbh-container relative z-10 h-full flex flex-col justify-end pb-8 sm:pb-12 lg:pb-14 text-white">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: EASE_FLUID }}
-              className="max-w-2xl space-y-3 sm:space-y-4"
-            >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/65 backdrop-blur-md border border-white/25 text-[11px] sm:text-xs font-bold text-white">
-                <span
-                  className="w-2 h-2 rounded-full nhbh-live-dot"
-                  style={{ background: 'var(--nhbh-accent)' }}
-                />
-                <span>{liveSettings?.heroBadge || siteConfig.hero.badge}</span>
-              </div>
-
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] drop-shadow-md">
-                {liveSettings?.heroTitleLine1 || siteConfig.hero.titleLine1}{' '}
-                <span className="text-rose-400">
-                  {liveSettings?.heroTitleHighlight || siteConfig.hero.titleHighlight}
-                </span>
-              </h1>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href="/book-appointment"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform"
-                  style={{ background: 'var(--nhbh-accent)' }}
-                >
-                  <Calendar size={16} />
-                  <span>{siteConfig.hero.primaryCta}</span>
-                  <ArrowRight size={15} />
-                </Link>
-                <Link
-                  href="/specialities"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-white/95 text-[var(--nhbh-primary)] hover:bg-white shadow-lg transition-colors"
-                >
-                  <span>{siteConfig.hero.secondaryCta}</span>
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Compact Live Readiness Telemetry Card (Desktop only, bottom-right) */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.15, ease: EASE_FLUID }}
-              className="hidden lg:flex items-center gap-4 px-4 py-3 rounded-2xl bg-slate-950/70 backdrop-blur-xl border border-white/15 shadow-2xl shrink-0"
-            >
-              <svg width="58" height="28" viewBox="0 0 120 40" className="shrink-0">
-                <path
-                  d="M0 22 L24 22 L32 8 L40 34 L48 16 L54 22 L80 22 L88 10 L95 31 L102 18 L108 22 L120 22"
-                  fill="none"
-                  stroke="#FB7185"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="nhbh-ecg-line"
-                />
-              </svg>
-              <div className="border-l border-white/15 pl-4 space-y-0.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 uppercase tracking-wider">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 nhbh-live-dot" />
-                  <span>Cath Lab &amp; Stroke ER Active</span>
-                </div>
-                <div className="text-xs font-semibold text-slate-200">
-                  Door-to-Balloon &lt; 30m • 24×7 Triage
-                </div>
-              </div>
-            </motion.div>
-          </div>
+        {/* Desktop: Glassmorphic Call-back Card on Left Side of Video */}
+        <div className="nhbh-container relative z-10 h-full hidden lg:flex items-center">
+          {callbackCard}
         </div>
       </section>
 
-      {/* 2. SLEEK STATS + PRIORITY CALLBACK BAR */}
-      <section className="py-8 sm:py-10 bg-white border-b border-slate-100">
-        <div className="nhbh-container grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Stats Grid with Animated Counters */}
-          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {/* 2. MOBILE/TABLET OVERLAPPING CALL-BACK CARD + STATS BELOW */}
+      <section className="relative z-20 -mt-16 sm:-mt-20 lg:mt-0 pt-0 lg:pt-8 pb-10 bg-white border-b border-slate-100">
+        <div className="nhbh-container space-y-8">
+          {/* Mobile/Tablet only: Overlapping Call-back Card */}
+          <div className="lg:hidden">{callbackCard}</div>
+
+          {/* Stats Grid Cleanly Below */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {statsList.map((stat, i) => (
               <motion.div
                 key={i}
@@ -389,7 +418,7 @@ export default function HomeView() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: i * 0.06, ease: EASE_FLUID }}
                 whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                className="p-4 rounded-2xl bg-[var(--nhbh-surface)] border border-slate-200/70 hover:border-slate-300 hover:shadow-md transition-all"
+                className="p-4 sm:p-5 rounded-2xl bg-[var(--nhbh-surface)] border border-slate-200/70 hover:border-slate-300 hover:shadow-md transition-all"
               >
                 <div
                   className="text-xl sm:text-2xl font-extrabold"
@@ -401,105 +430,6 @@ export default function HomeView() {
                 <div className="text-[11px] text-slate-500 mt-0.5">{stat.sub}</div>
               </motion.div>
             ))}
-          </div>
-
-          {/* Compact Inline Callback Card with Pill Selector */}
-          <div className="lg:col-span-5">
-            <div
-              className="rounded-2xl p-5 text-white shadow-xl border border-white/10"
-              style={{ background: 'linear-gradient(135deg, var(--nhbh-primary-dark), var(--nhbh-primary))' }}
-            >
-              <AnimatePresence mode="wait">
-                {submitted ? (
-                  <motion.div
-                    key="submitted"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.3, ease: EASE_FLUID }}
-                    className="py-6 text-center space-y-2"
-                  >
-                    <CheckCircle2 size={36} className="mx-auto text-emerald-400" />
-                    <p className="font-bold text-sm">Callback Scheduled! Our desk will call you shortly.</p>
-                    <p className="text-xs text-slate-300">Priority desk response within 10 minutes.</p>
-                  </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onSubmit={handleCallbackSubmit}
-                    className="space-y-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <PhoneCall size={16} className="text-rose-400" />
-                        <h2 className="text-sm font-extrabold">Request Priority Call-back</h2>
-                      </div>
-                      <span className="text-[11px] text-sky-200 font-semibold">
-                        OPD: 9 AM – 4 PM
-                      </span>
-                    </div>
-
-                    {/* Quick Department Pills */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {['Heart Centre', 'Brain Centre', 'Emergency'].map((dept) => {
-                        const active = callbackForm.department === dept;
-                        return (
-                          <button
-                            key={dept}
-                            type="button"
-                            onClick={() => setCallbackForm({ ...callbackForm, department: dept })}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                              active
-                                ? 'bg-white text-[var(--nhbh-primary)] shadow-sm'
-                                : 'bg-white/10 text-slate-200 hover:bg-white/20'
-                            }`}
-                          >
-                            {dept}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <div className="relative">
-                        <User size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300" />
-                        <input
-                          type="text"
-                          required
-                          placeholder="Full Name"
-                          value={callbackForm.name}
-                          onChange={(e) => setCallbackForm({ ...callbackForm, name: e.target.value })}
-                          className="w-full pl-8 pr-3 py-2.5 rounded-xl bg-white/12 border border-white/20 text-white placeholder-slate-300 text-xs font-medium focus:outline-none focus:border-white transition-colors"
-                        />
-                      </div>
-                      <div className="relative">
-                        <Phone size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300" />
-                        <input
-                          type="tel"
-                          required
-                          minLength={10}
-                          placeholder="10-Digit Mobile"
-                          value={callbackForm.phone}
-                          onChange={(e) => setCallbackForm({ ...callbackForm, phone: e.target.value })}
-                          className="w-full pl-8 pr-3 py-2.5 rounded-xl bg-white/12 border border-white/20 text-white placeholder-slate-300 text-xs font-medium focus:outline-none focus:border-white transition-colors"
-                        />
-                      </div>
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full py-2.5 rounded-xl font-bold text-xs text-white shadow-md hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer"
-                      style={{ background: 'var(--nhbh-accent)' }}
-                    >
-                      Request Instant Call-back ({callbackForm.department})
-                    </button>
-                  </motion.form>
-                )}
-              </AnimatePresence>
-            </div>
           </div>
         </div>
       </section>
@@ -895,7 +825,7 @@ export default function HomeView() {
                               alt={doc.name}
                               loading="lazy"
                               decoding="async"
-                              className="w-12 h-12 rounded-full object-cover object-top shadow-sm ring-2 ring-rose-500/20 shrink-0"
+                              className="w-14 h-14 rounded-2xl object-cover object-top shadow-sm ring-2 ring-rose-500/20 shrink-0"
                             />
                           ) : (
                             <div

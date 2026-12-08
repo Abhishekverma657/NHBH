@@ -170,7 +170,7 @@ export const doctorsData = [
       "instagram": "https://www.instagram.com/dranil_choudhary?hvrq=MXVneGRkd3JsdDY2Zg%3D%3D&utm_source=qr"
     },
     "remark": "",
-    "image": "",
+    "image": "https://lms-media-storage-2026.s3.ap-south-1.amazonaws.com/NABH/doctors/dummy-doctor.png",
     "isFeatured": true,
     "isActive": true,
     "order": 1
@@ -213,7 +213,7 @@ export const doctorsData = [
       "instagram": "NA"
     },
     "remark": "NA",
-    "image": "",
+    "image": "https://lms-media-storage-2026.s3.ap-south-1.amazonaws.com/NABH/doctors/dummy-doctor.png",
     "isFeatured": true,
     "isActive": true,
     "order": 2
@@ -246,7 +246,7 @@ export const doctorsData = [
       "instagram": ""
     },
     "remark": "",
-    "image": "",
+    "image": "https://lms-media-storage-2026.s3.ap-south-1.amazonaws.com/NABH/doctors/dummy-doctor.png",
     "isFeatured": true,
     "isActive": true,
     "order": 3
@@ -281,7 +281,7 @@ export const doctorsData = [
       "instagram": ""
     },
     "remark": "",
-    "image": "",
+    "image": "https://lms-media-storage-2026.s3.ap-south-1.amazonaws.com/NABH/doctors/dummy-doctor.png",
     "isFeatured": true,
     "isActive": true,
     "order": 4
@@ -315,7 +315,7 @@ export const doctorsData = [
       "instagram": "Doc.radha"
     },
     "remark": "",
-    "image": "",
+    "image": "https://lms-media-storage-2026.s3.ap-south-1.amazonaws.com/NABH/doctors/dummy-doctor.png",
     "isFeatured": true,
     "isActive": true,
     "order": 5
@@ -351,7 +351,7 @@ export const doctorsData = [
       "instagram": ""
     },
     "remark": "",
-    "image": "",
+    "image": "https://lms-media-storage-2026.s3.ap-south-1.amazonaws.com/NABH/doctors/dummy-doctor.png",
     "isFeatured": true,
     "isActive": true,
     "order": 6
@@ -384,7 +384,7 @@ export const doctorsData = [
       "instagram": ""
     },
     "remark": "",
-    "image": "",
+    "image": "https://lms-media-storage-2026.s3.ap-south-1.amazonaws.com/NABH/doctors/dummy-doctor.png",
     "isFeatured": true,
     "isActive": true,
     "order": 7

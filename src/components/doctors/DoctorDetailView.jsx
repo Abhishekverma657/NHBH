@@ -106,19 +106,19 @@ export default function DoctorDetailView({ doctorId, initialDoctor }) {
             transition={{ duration: 0.55, ease: EASE_FLUID }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
-            {/* Photo / Avatar */}
-            <div className="lg:col-span-3 flex justify-center lg:justify-start">
+            {/* Photo / Avatar (Full width on mobile, no cropping) */}
+            <div className="lg:col-span-4 flex justify-center lg:justify-start">
               {doctor.image ? (
-                <div className="w-48 h-56 sm:w-56 sm:h-64 rounded-3xl overflow-hidden border-2 border-white/20 shadow-2xl bg-slate-900">
+                <div className="w-full lg:max-w-[300px] rounded-3xl overflow-hidden border-2 border-white/25 shadow-2xl bg-slate-100">
                   <img
                     src={doctor.image}
                     alt={doctor.name}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-auto block object-contain"
                   />
                 </div>
               ) : (
                 <div
-                  className="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl flex items-center justify-center text-white text-4xl font-extrabold border-2 border-white/20 shadow-2xl"
+                  className="w-full h-80 sm:h-96 lg:max-w-[300px] lg:h-[300px] rounded-3xl flex items-center justify-center text-white text-5xl font-extrabold border-2 border-white/25 shadow-2xl"
                   style={{
                     background:
                       'linear-gradient(135deg, var(--nhbh-primary) 0%, var(--nhbh-primary-light) 100%)',
@@ -135,7 +135,7 @@ export default function DoctorDetailView({ doctorId, initialDoctor }) {
             </div>
 
             {/* Core Details */}
-            <div className="lg:col-span-9 space-y-4">
+            <div className="lg:col-span-8 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30">
                   {doctor.department}

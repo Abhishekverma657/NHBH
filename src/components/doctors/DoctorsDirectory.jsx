@@ -105,7 +105,7 @@ export default function DoctorsDirectory() {
                         alt={doc.name}
                         loading="lazy"
                         decoding="async"
-                        className="w-14 h-14 rounded-full object-cover object-top border border-slate-200 shadow-sm shrink-0"
+                        className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl object-cover object-top border border-slate-200 shadow-sm shrink-0"
                       />
                     ) : (
                       <div
