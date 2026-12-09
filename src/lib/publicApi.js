@@ -26,6 +26,34 @@ export async function fetchPublicSpecialities() {
   return res.json();
 }
 
+export async function fetchPublicSpecialityById(id) {
+  const res = await fetch(`${API_BASE}/public/specialities/${encodeURIComponent(id)}`, {
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error('Failed to fetch speciality');
+  return res.json();
+}
+
+export async function fetchPublicNews() {
+  const res = await fetch(`${API_BASE}/public/news`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Failed to fetch news');
+  return res.json();
+}
+
+export async function fetchPublicNewsById(id) {
+  const res = await fetch(`${API_BASE}/public/news/${encodeURIComponent(id)}`, {
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error('Failed to fetch article');
+  return res.json();
+}
+
+export async function fetchPublicGallery() {
+  const res = await fetch(`${API_BASE}/public/gallery`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Failed to fetch gallery');
+  return res.json();
+}
+
 export async function submitAppointmentRequest(payload) {
   const res = await fetch(`${API_BASE}/public/appointments`, {
     method: 'POST',

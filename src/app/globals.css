@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  /* Refined Medical Luxury Palette */
-  --nhbh-primary: #0F2942;
-  --nhbh-primary-dark: #091A2C;
-  --nhbh-primary-light: #1E4976;
-  --nhbh-accent: #DC2626;
-  --nhbh-accent-dark: #B91C1C;
+  /* Refined Medical Luxury Palette (Matched to DBST + NHBH Logo) */
+  --nhbh-primary: #172A34;
+  --nhbh-primary-dark: #0E191F;
+  --nhbh-primary-light: #244252;
+  --nhbh-accent: #C83220;
+  --nhbh-accent-dark: #9E2417;
   --nhbh-teal: #0D9488;
-  --nhbh-surface: #F4F7FB;
+  --nhbh-gold: #E5B64A;
+  --nhbh-surface: #F7F9FA;
   --nhbh-ink: #0F172A;
   --nhbh-muted: #475569;
   --nhbh-border: #E2E8F0;

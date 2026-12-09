@@ -3,56 +3,45 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Calendar, Clock } from 'lucide-react';
-import { doctorsData, specialitiesData } from '../../data/hospitalData';
+import { Search, Clock, ArrowRight, MessageCircle } from 'lucide-react';
+import { doctorsData } from '../../data/hospitalData';
 import { EASE_FLUID } from '../motion/SmoothMotion';
-import { fetchPublicDoctors, fetchPublicSpecialities } from '../../lib/publicApi';
+import { fetchPublicDoctors } from '../../lib/publicApi';
 
 export default function DoctorsDirectory() {
   const [doctors, setDoctors] = useState(doctorsData);
-  const [specialities, setSpecialities] = useState(specialitiesData);
-  const [selectedDept, setSelectedDept] = useState('all');
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    Promise.all([fetchPublicDoctors(), fetchPublicSpecialities()])
-      .then(([docRes, specRes]) => {
+    fetchPublicDoctors()
+      .then((docRes) => {
         if (docRes?.doctors?.length) setDoctors(docRes.doctors);
-        if (specRes?.specialities?.length) setSpecialities(specRes.specialities);
       })
       .catch(() => {});
   }, []);
 
   const filtered = doctors.filter((doc) => {
-    const matchDept = selectedDept === 'all' || doc.specialityId === selectedDept;
-    const matchQuery =
-      doc.name.toLowerCase().includes(query.toLowerCase()) ||
-      doc.department.toLowerCase().includes(query.toLowerCase()) ||
-      doc.expertise.some((e) => e.toLowerCase().includes(query.toLowerCase()));
-    return matchDept && matchQuery;
+    const q = query.toLowerCase();
+    return (
+      doc.name.toLowerCase().includes(q) ||
+      (doc.department || '').toLowerCase().includes(q) ||
+      (doc.subSpecialty || '').toLowerCase().includes(q) ||
+      (doc.qualification || '').toLowerCase().includes(q)
+    );
   });
 
   return (
-    <div className="nhbh-container py-12 sm:py-16">
-      <div className="flex flex-col md:flex-row gap-4 justify-between mb-10">
-        <select
-          value={selectedDept}
-          onChange={(e) => setSelectedDept(e.target.value)}
-          className="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 bg-white focus:outline-none focus:border-[var(--nhbh-primary)] transition-colors"
-        >
-          <option value="all">All Heart &amp; Brain Departments</option>
-          {specialities.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
-          ))}
-        </select>
-
-        <div className="relative w-full md:w-80">
-          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+    <div className="nhbh-container py-10 sm:py-14 space-y-8">
+      {/* Clean Search Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="text-sm font-bold text-slate-600">
+          Showing {filtered.length} {filtered.length === 1 ? 'Specialist' : 'Specialists'}
+        </p>
+        <div className="relative w-full sm:w-80">
+          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
-            placeholder="Search doctor or procedure..."
+            placeholder="Search doctor, department or degree..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[var(--nhbh-primary)] transition-colors"
@@ -60,15 +49,13 @@ export default function DoctorsDirectory() {
         </div>
       </div>
 
+      {/* Flat 4-Column DBST-Style Doctor Cards */}
       {filtered.length === 0 ? (
         <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200">
-          <p className="text-slate-600 font-semibold">No specialists found matching your filter.</p>
+          <p className="text-slate-600 font-semibold">No specialists found matching your search.</p>
           <button
             type="button"
-            onClick={() => {
-              setSelectedDept('all');
-              setQuery('');
-            }}
+            onClick={() => setQuery('')}
             className="mt-3 px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
             style={{ background: 'var(--nhbh-primary)' }}
           >
@@ -76,7 +63,7 @@ export default function DoctorsDirectory() {
           </button>
         </div>
       ) : (
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((doc) => (
               <motion.div
@@ -86,30 +73,25 @@ export default function DoctorsDirectory() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 8 }}
                 transition={{ duration: 0.35, ease: EASE_FLUID }}
-                whileHover={{ y: -4, transition: { duration: 0.22 } }}
-                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+                className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-[var(--nhbh-primary)]">
-                      {doc.department}
-                    </span>
-                    <span className="text-xs font-extrabold text-[var(--nhbh-accent)]">
-                      {doc.experience}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
+                  {/* Large Top Portrait + Top-Right Pill */}
+                  <Link
+                    href={`/doctors/${doc.id}`}
+                    className="block relative aspect-[4/3] bg-slate-100 overflow-hidden"
+                  >
                     {doc.image ? (
                       <img
                         src={doc.image}
                         alt={doc.name}
                         loading="lazy"
                         decoding="async"
-                        className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl object-cover object-top border border-slate-200 shadow-sm shrink-0"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
                       <div
-                        className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xs font-extrabold shadow-sm shrink-0"
+                        className="w-full h-full flex items-center justify-center text-white text-3xl font-extrabold"
                         style={{
                           background:
                             'linear-gradient(135deg, var(--nhbh-primary) 0%, var(--nhbh-primary-light) 100%)',
@@ -123,50 +105,47 @@ export default function DoctorsDirectory() {
                           .join('')}
                       </div>
                     )}
-                    <div>
-                      <Link href={`/doctors/${doc.id}`} className="group/doc">
-                        <h2 className="text-xl font-extrabold text-slate-900 group-hover/doc:text-[var(--nhbh-primary)] transition-colors">
-                          {doc.name}
-                        </h2>
-                      </Link>
-                      <p className="text-xs font-bold text-slate-600 mt-0.5">{doc.designation}</p>
-                    </div>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-2">{doc.qualification}</p>
+                    <span className="absolute top-3 right-3 bg-[#172A34]/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm shadow-xs">
+                      {doc.experience ? doc.experience : doc.department}
+                    </span>
+                  </Link>
 
-                  <div className="flex flex-wrap gap-1.5 mt-4">
-                    {doc.expertise.map((exp) => (
-                      <span
-                        key={exp}
-                        className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-700"
+                  <div className="p-4 sm:p-5 space-y-2">
+                    <Link href={`/doctors/${doc.id}`} className="block">
+                      <h2
+                        className="text-base font-extrabold leading-snug group-hover:underline"
+                        style={{ color: 'var(--nhbh-accent)' }}
                       >
-                        {exp}
-                      </span>
-                    ))}
+                        {doc.name}
+                      </h2>
+                    </Link>
+                    <p className="text-xs font-medium text-slate-600 line-clamp-1">
+                      {doc.qualification || doc.designation}
+                    </p>
+                    <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-600">
+                      <Clock size={12} className="text-slate-400 shrink-0" />
+                      <span className="truncate">{doc.timing || 'Mon – Sat: 9:00 AM – 4:00 PM'}</span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-                    <Clock size={13} />
-                    {doc.timing}
-                  </span>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <Link
-                      href={`/doctors/${doc.id}`}
-                      className="px-3 py-2 rounded-lg text-xs font-bold border border-slate-200 text-[var(--nhbh-primary)] hover:bg-slate-50 transition-colors"
-                    >
-                      View Profile
-                    </Link>
-                    <Link
-                      href="/book-appointment"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white hover:opacity-95 transition-opacity"
-                      style={{ background: 'var(--nhbh-accent)' }}
-                    >
-                      <Calendar size={13} />
-                      <span>Book</span>
-                    </Link>
-                  </div>
+                {/* 2-Button Footer: Profile -> & Consult */}
+                <div className="px-4 sm:px-5 pb-4 sm:pb-5 grid grid-cols-2 gap-2">
+                  <Link
+                    href={`/doctors/${doc.id}`}
+                    className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors"
+                  >
+                    <span>Profile</span>
+                    <ArrowRight size={12} />
+                  </Link>
+                  <Link
+                    href="/book-appointment"
+                    className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl text-xs font-bold text-white hover:opacity-95 transition-opacity"
+                    style={{ background: 'var(--nhbh-accent)' }}
+                  >
+                    <MessageCircle size={12} />
+                    <span>Consult</span>
+                  </Link>
                 </div>
               </motion.div>
             ))}

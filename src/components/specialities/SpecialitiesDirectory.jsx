@@ -3,18 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, HeartPulse, Brain, Microscope, Activity, Stethoscope, ArrowRight } from 'lucide-react';
+import { Search, ArrowRight, MessageCircle } from 'lucide-react';
 import { specialitiesData } from '../../data/hospitalData';
 import { EASE_FLUID } from '../motion/SmoothMotion';
 import { fetchPublicSpecialities } from '../../lib/publicApi';
-
-function getIcon(id) {
-  if (id.includes('cardio') || id.includes('ctvs')) return HeartPulse;
-  if (id.includes('neuro')) return Brain;
-  if (id.includes('radiology')) return Microscope;
-  if (id.includes('critical')) return Activity;
-  return Stethoscope;
-}
+import { getWhatsAppUrl } from '../../config/siteConfig';
 
 export default function SpecialitiesDirectory() {
   const [specialities, setSpecialities] = useState(specialitiesData);
@@ -29,13 +22,21 @@ export default function SpecialitiesDirectory() {
       .catch(() => {});
   }, []);
 
-  const categories = ['All', 'Heart Centre', 'Brain Centre', 'Diagnostics & Intervention', 'Emergency & ICU'];
+  const categories = [
+    'All',
+    'Heart Centre',
+    'Brain Centre',
+    'Super Specialities',
+    'Diagnostics & Intervention',
+    'Emergency & ICU',
+  ];
 
   const filtered = specialities.filter((s) => {
     const matchCat = category === 'All' || s.category === category;
     const matchQuery =
       s.name.toLowerCase().includes(query.toLowerCase()) ||
-      s.shortDesc.toLowerCase().includes(query.toLowerCase());
+      (s.shortDesc || '').toLowerCase().includes(query.toLowerCase()) ||
+      (s.badge || '').toLowerCase().includes(query.toLowerCase());
     return matchCat && matchQuery;
   });
 
@@ -75,7 +76,7 @@ export default function SpecialitiesDirectory() {
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
-            placeholder="Search speciality or procedure..."
+            placeholder="Search department or procedure..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[var(--nhbh-primary)] transition-colors"
@@ -83,10 +84,10 @@ export default function SpecialitiesDirectory() {
         </div>
       </div>
 
-      {/* Cards */}
+      {/* Cards matching DBST Hospital Design */}
       {filtered.length === 0 ? (
         <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200">
-          <p className="text-slate-600 font-semibold">No specialities match your search.</p>
+          <p className="text-slate-600 font-semibold">No departments match your search.</p>
           <button
             type="button"
             onClick={() => {
@@ -102,62 +103,71 @@ export default function SpecialitiesDirectory() {
       ) : (
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
-            {filtered.map((spec) => {
-              const Icon = getIcon(spec.id);
-              return (
-                <motion.div
-                  key={spec.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: 8 }}
-                  transition={{ duration: 0.35, ease: EASE_FLUID }}
-                  whileHover={{ y: -4, transition: { duration: 0.22 } }}
-                >
+            {filtered.map((spec) => (
+              <motion.div
+                key={spec.id}
+                layout
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                transition={{ duration: 0.35, ease: EASE_FLUID }}
+                className="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 border border-slate-200/90 flex flex-col justify-between group"
+              >
+                <div>
                   <Link
                     href={`/specialities/${spec.id}`}
-                    className="group h-full bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:border-indigo-200 transition-all flex flex-col justify-between"
+                    className="block relative aspect-[16/10] bg-slate-100 overflow-hidden cursor-pointer"
                   >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div
-                          className="w-12 h-12 rounded-xl flex items-center justify-center text-white group-hover:scale-105 transition-transform"
-                          style={{ background: 'var(--nhbh-primary)' }}
-                        >
-                          <Icon size={24} />
-                        </div>
-                        <span className="text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-[var(--nhbh-accent)]">
-                          {spec.category}
-                        </span>
-                      </div>
-                      <h2 className="text-xl font-extrabold text-slate-900 group-hover:text-[var(--nhbh-primary)] transition-colors mb-2">
+                    <img
+                      src={spec.image || '/images/hero-poster.png'}
+                      alt={spec.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    {spec.badge && (
+                      <span className="absolute top-3 left-3 bg-[#0F2942]/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm">
+                        {spec.badge}
+                      </span>
+                    )}
+                    <span className="absolute top-3 right-3 bg-white/95 text-[var(--nhbh-accent)] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                      {spec.tag || 'Clinical'}
+                    </span>
+                  </Link>
+
+                  <div className="p-6">
+                    <Link href={`/specialities/${spec.id}`}>
+                      <h2 className="text-lg font-extrabold text-[var(--nhbh-primary)] mb-2 group-hover:text-[var(--nhbh-accent)] transition-colors leading-snug">
                         {spec.name}
                       </h2>
-                      <p className="text-sm text-slate-600 leading-relaxed mb-4">{spec.shortDesc}</p>
-                      <ul className="space-y-1.5 mb-5">
-                        {spec.procedures.slice(0, 3).map((proc) => (
-                          <li key={proc} className="text-xs text-slate-600 flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--nhbh-accent)] mt-1.5 shrink-0" />
-                            <span>{proc}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                      <span className="text-slate-500">
-                        {spec.doctorsCount} Specialists • {spec.bedsCount} Beds
-                      </span>
-                      <span
-                        className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
-                        style={{ color: 'var(--nhbh-accent)' }}
-                      >
-                        View Department <ArrowRight size={14} />
-                      </span>
-                    </div>
+                    </Link>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-3">
+                      {spec.shortDesc}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <Link
+                    href={`/specialities/${spec.id}`}
+                    className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--nhbh-primary)] group-hover:text-[var(--nhbh-accent)] transition-colors"
+                  >
+                    <span>View Details</span>
+                    <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
                   </Link>
-                </motion.div>
-              );
-            })}
+
+                  <a
+                    href={getWhatsAppUrl(`Hello NHBH, I would like to consult the ${spec.name} department.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-[var(--nhbh-primary)] text-[var(--nhbh-primary)] hover:text-white transition-colors"
+                  >
+                    <MessageCircle size={12} />
+                    <span>Consult</span>
+                  </a>
+                </div>
+              </motion.div>
+            ))}
           </AnimatePresence>
         </motion.div>
       )}

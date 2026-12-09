@@ -3,7 +3,7 @@ import { siteConfig } from '../config/siteConfig';
 
 export default function sitemap() {
   const base = siteConfig.brand.domain;
-  const staticRoutes = ['', '/about', '/specialities', '/doctors', '/contact-us', '/book-appointment'];
+  const staticRoutes = ['', '/about', '/specialities', '/doctors', '/news', '/gallery', '/contact-us', '/book-appointment'];
 
   return [
     ...staticRoutes.map((path) => ({

@@ -4,131 +4,595 @@
 export const chairmanData = {
   name: 'Prof. (Dr.) Balvir S. Tomar',
   role: 'Founder & Hon’ble Chancellor',
-  organization: 'NIMS University Rajasthan & NIMS Group of Hospitals, Jaipur',
+  organization: 'NIMS University Rajasthan, Jaipur & NIMS Heart & Brain Hospital (NHBH)',
   image: '/images/chairman.webp',
   quote:
     'Healthcare is not a privilege — it is a sacred duty. Every heart saved and every mind healed strengthens the foundation of a healthier India.',
-  headline: 'The Leading Voice in Unlocking Potential, and Changing Lives.',
+  headline: 'The Leading Voice in Unlocking Potential & Changing Lives',
   bioParagraphs: [
-    'A rare precedent of exceptional talent, hard work, and acute insight with an immense zeal to serve society, Prof. (Dr.) Balvir S. Tomar was born to a noble family of educationists and doctors in Varanasi. A bright student all through his academic career, he followed the wishes of his parents and decided to become a doctor early on, taking admission at Gajra Raja Medical College, Gwalior, where he passed his MBBS with a Gold Medal and claimed the top spot in his University.',
-    'With a steadfast vision to elevate healthcare to global standards in India, he established NIMS Hospital and University — combining world-class quaternary clinical infrastructure, affordable community healthcare, and groundbreaking medical research.',
+    'A rare precedent of exceptional talent, hard work and acute insight with an immense zeal to serve society, Dr. Tomar was born to a noble family of educationists and doctors in Varanasi. A bright student all through his academic career, he followed the wishes of his parents and decided to become a doctor early on for which he took admission in the Gajra Raja Medical College in Gwalior. A true achiever he passed his MBBS with a Gold Medal and claimed the top spot in his University.',
+    'With a steadfast vision to elevate healthcare to global standards in India, he established NIMS Hospital and University — combining world-class quaternary clinical infrastructure, affordable community healthcare, and groundbreaking pedagogical research.',
     'Under his visionary leadership, NIMS Heart & Brain Hospital (NHBH) brings specialized cardiac and neurological interventions within reach of every family across Rajasthan and Northern India.',
   ],
   credentials: [
     { label: 'Academic Distinction', value: 'MBBS Gold Medalist, University Topper (G.R. Medical College, Gwalior)' },
     { label: 'Leadership', value: 'Founder & Hon’ble Chancellor, NIMS University Rajasthan, Jaipur' },
-    { label: 'Global Recognition', value: 'International Medical Education & Healthcare Reform Advocate' },
+    { label: 'Global Recognition', value: 'International President, World Health Summit – 2025' },
     { label: 'Mission', value: 'Accessible Quaternary Cardiac & Neuro Care for All' },
+  ],
+  academicAffiliations: [
+    'M.B.B.S., M.D., M.C.H. (USA) — M.I.A.P., M.A.H.T. (ENGLAND)',
+    'F.I.A.P., F.A.A.P. (USA) – F.I.C.A. (USA) — F.A.C.U. (LONDON)',
+    'Pediatric Hepatology — Kings College Hospital, London (UK)',
+    'Pediatric Gastroenterology — Harvard University (USA)',
+    'W.H.O. Fellow — Child Health in USA',
+    'Commonwealth Medical Fellow — London, United Kingdom',
+  ],
+  globalLeadershipRoles: [
+    'International President, World Health Summit – 2025',
+    'Board of Trustees – Virchow Foundation',
+    'Vice President – Strategic Council of GUNI',
+    'Goodwill Ambassador – AUAP',
+  ],
+  academicClinicalRoles: [
+    'President – Int. Soc. Pediatric Gastroenterology & Transplant',
+    'Chairman Panel on Healthcare – CII Rajasthan',
+    'Director: Institute of Nutrition & Public Health',
+    'Director: Stem Cell & Regenerative Medicine',
   ],
 };
 
 export const specialitiesData = [
   {
-    id: 'interventional-cardiology',
-    name: 'Interventional Cardiology',
-    category: 'Heart Centre',
-    shortDesc: '24×7 Primary Angioplasty, Complex Bifurcation Stenting, TAVR & Structural Heart Interventions.',
-    overview:
-      'Our Interventional Cardiology wing is equipped with next-generation Bi-Plane Flat Panel Cath Labs capable of handling complex coronary, structural, and peripheral vascular interventions with ultra-low radiation.',
-    procedures: [
-      '24×7 Primary PCI (Angioplasty) for Acute Heart Attack',
-      'Complex CTO, Bifurcation & Left Main Stenting (IVUS/OCT Guided)',
-      'TAVR / TAVI (Transcatheter Aortic Valve Replacement)',
-      'Pacemaker, ICD & CRT-D Implantation',
-      'Pediatric Device Closures (ASD, VSD, PDA)',
+    "id": "anaesthesiology",
+    "name": "Anaesthesiology & Critical Care",
+    "category": "Emergency & ICU",
+    "badge": "24×7 ICU & Pain Management",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/anesthesia.jpg",
+    "shortDesc": "Round-the-clock intensive care, perioperative anaesthesia, acute & chronic pain management, and Level-1 trauma critical care resuscitation.",
+    "overview": "Round-the-clock intensive care, perioperative anaesthesia, acute & chronic pain management, and Level-1 trauma critical care resuscitation.",
+    "procedures": [
+      "Comprehensive Anaesthesiology & Critical Care Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
     ],
-    technology: ['Bi-Plane Digital Cath Lab', 'Intravascular Ultrasound (IVUS)', 'FFR & OCT Imaging', 'ECMO Support'],
-    doctorsCount: 14,
-    bedsCount: 85,
+    "technology": [
+      "24×7 ICU & Pain Management",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
   },
   {
-    id: 'ctvs-heart-surgery',
-    name: 'Cardiothoracic & Vascular Surgery (CTVS)',
-    category: 'Heart Centre',
-    shortDesc: 'Beating-Heart Bypass (CABG), Minimally Invasive Valve Repair & Aortic Aneurysm Surgery.',
-    overview:
-      'Our CTVS department delivers high-precision open-heart and minimally invasive cardiac surgeries backed by dedicated modular laminar-airflow cardiac OTs and a 1:1 nurse-to-patient Cardiac ICU.',
-    procedures: [
-      'Total Arterial Beating-Heart CABG (Bypass Surgery)',
-      'Minimally Invasive Cardiac Surgery (MICS)',
-      'Mitral & Aortic Valve Replacement / Repair',
-      'Congenital Heart Defect Corrections',
-      'Thoracic & Aortic Dissection Surgery',
+    "id": "cardiology",
+    "name": "Cardiology",
+    "category": "Heart Centre",
+    "badge": "24×7 Cath Lab & Heart Care",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/cardiology.jpg",
+    "shortDesc": "Round-the-clock primary angioplasty (PTCA), cardiac catheterization, coronary angiography, pacemaker implantation, and cardiac intensive care.",
+    "overview": "Round-the-clock primary angioplasty (PTCA), cardiac catheterization, coronary angiography, pacemaker implantation, and cardiac intensive care.",
+    "procedures": [
+      "Comprehensive Cardiology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
     ],
-    technology: ['Modular Laminar Cardiac OTs', 'Heart-Lung Bypass Machines', 'Intra-Aortic Balloon Pump (IABP)', '24×7 Cardiac ICU'],
-    doctorsCount: 9,
-    bedsCount: 60,
+    "technology": [
+      "24×7 Cath Lab & Heart Care",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
   },
   {
-    id: 'interventional-neurology',
-    name: 'Interventional Neurology & Stroke',
-    category: 'Brain Centre',
-    shortDesc: 'Rapid Mechanical Thrombectomy, Brain Aneurysm Coiling & 24×7 Code-Stroke Unit.',
-    overview:
-      'Every minute counts in a brain stroke. NHBH operates a dedicated 24×7 Code-Stroke protocol with CT Perfusion, IV Thrombolysis, and endovascular clot retrieval to reverse stroke damage.',
-    procedures: [
-      'Mechanical Thrombectomy for Acute Ischemic Stroke',
-      'Endovascular Brain Aneurysm Coiling & Flow Diverters',
-      'AVM (Arteriovenous Malformation) Embolization',
-      'Carotid Artery Stenting',
-      'Refractory Epilepsy & Movement Disorder Clinic',
+    "id": "clinical-hematology",
+    "name": "Clinical Hematology",
+    "category": "Super Specialities",
+    "badge": "Blood Disorders & Hemato-Oncology",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/bst-blood-bank.jpg",
+    "shortDesc": "Comprehensive diagnosis and medical management of anemias, bleeding disorders, hemophilia, ITP, clotting diseases, and blood cancers.",
+    "overview": "Comprehensive diagnosis and medical management of anemias, bleeding disorders, hemophilia, ITP, clotting diseases, and blood cancers.",
+    "procedures": [
+      "Comprehensive Clinical Hematology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
     ],
-    technology: ['3-Tesla Silent MRI', '128-Slice CT Perfusion', 'Bi-Plane Neuro Cath Lab', 'Video EEG Telemetry'],
-    doctorsCount: 12,
-    bedsCount: 70,
+    "technology": [
+      "Blood Disorders & Hemato-Oncology",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
   },
   {
-    id: 'neurosurgery-spine',
-    name: 'Neurosurgery & Spine Institute',
-    category: 'Brain Centre',
-    shortDesc: 'Awake Craniotomy, Neuronavigation Brain Tumor Removal & Endoscopic Spine Surgery.',
-    overview:
-      'Combining sub-millimeter neuronavigation with high-magnification Zeiss surgical microscopes, our neurosurgeons perform ultra-safe brain tumor, skull-base, and minimally invasive spine surgeries.',
-    procedures: [
-      'Micro-Neurosurgery for Brain & Skull-Base Tumors',
-      'Awake Craniotomy with Intraoperative Neuromonitoring',
-      'Minimally Invasive Endoscopic Spine & Disc Surgery',
-      'Pediatric Neurosurgery & Hydrocephalus Shunts',
-      'Head Injury & Neuro-Trauma Decompression',
+    "id": "clinical-psychology",
+    "name": "Clinical Psychology",
+    "category": "Brain Centre",
+    "badge": "Psychotherapy & Counseling",
+    "tag": "Support",
+    "image": "https://dbsthospital.com/images/bst-doctor-consultation.jpg",
+    "shortDesc": "Cognitive behavioral therapy (CBT), child psychological counseling, IQ and personality testing, stress management, and emotional therapy.",
+    "overview": "Cognitive behavioral therapy (CBT), child psychological counseling, IQ and personality testing, stress management, and emotional therapy.",
+    "procedures": [
+      "Comprehensive Clinical Psychology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
     ],
-    technology: ['StealthStation Neuronavigation', 'Zeiss Pentero Neuro Microscope', 'CUSA Ultrasonic Aspirator', 'Intra-op Neuromonitoring'],
-    doctorsCount: 10,
-    bedsCount: 65,
+    "technology": [
+      "Psychotherapy & Counseling",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
   },
   {
-    id: 'interventional-radiology',
-    name: 'Interventional Radiology',
-    category: 'Diagnostics & Intervention',
-    shortDesc: 'Pin-hole Image-Guided Vascular, Neuro, Hepatic & Oncology Interventions.',
-    overview:
-      'Minimally invasive, image-guided procedures performed through tiny pin-hole incisions — reducing hospital stay, pain, and recovery time.',
-    procedures: [
-      'Uterine Fibroid & Prostate Artery Embolization',
-      'TACE & Radiofrequency Ablation for Liver Tumors',
-      'DVT Thrombolysis & IVC Filter Placement',
-      'Image-Guided Biopsies & Drainage',
+    "id": "emergency-medicine",
+    "name": "Emergency Medicine",
+    "category": "Emergency & ICU",
+    "badge": "24/7 Level-1 Emergency & Trauma",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/bst-hospital-exterior.jpg",
+    "shortDesc": "24/7 immediate trauma resuscitation, stroke protocol, acute myocardial infarction pathway, dedicated emergency triage, and mobile ALS ambulance dispatch.",
+    "overview": "24/7 immediate trauma resuscitation, stroke protocol, acute myocardial infarction pathway, dedicated emergency triage, and mobile ALS ambulance dispatch.",
+    "procedures": [
+      "Comprehensive Emergency Medicine Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
     ],
-    technology: ['4D Ultrasound Fusion', 'DSA Angiography Suite', '3T MRI & Dual-Source CT'],
-    doctorsCount: 6,
-    bedsCount: 25,
+    "technology": [
+      "24/7 Level-1 Emergency & Trauma",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
   },
   {
-    id: 'critical-care-emergency',
-    name: 'Cardiac & Neuro Critical Care',
-    category: 'Emergency & ICU',
-    shortDesc: '24×7 Level-1 Cardiac & Neuro ICU, Ventilator Support, CRRT & ACLS Ambulances.',
-    overview:
-      'Round-the-clock intensivist-led ICUs equipped with continuous invasive hemodynamic monitoring, bedside echocardiography, and rapid response emergency teams.',
-    procedures: [
-      '24×7 Cardiac Arrest & Arrhythmia Resuscitation',
-      'Acute Stroke & Status Epilepticus Stabilization',
-      'Continuous Renal Replacement Therapy (CRRT)',
-      'ECMO & Advanced Mechanical Ventilation',
+    "id": "endocrinology",
+    "name": "Endocrinology & Diabetology",
+    "category": "Super Specialities",
+    "badge": "Hormonal & Thyroid Care",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/bst-doctor-consultation.jpg",
+    "shortDesc": "Expert care for type 1 and type 2 diabetes mellitus, thyroid disorders, osteoporosis, pituitary-adrenal gland disorders, and metabolic health.",
+    "overview": "Expert care for type 1 and type 2 diabetes mellitus, thyroid disorders, osteoporosis, pituitary-adrenal gland disorders, and metabolic health.",
+    "procedures": [
+      "Comprehensive Endocrinology & Diabetology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
     ],
-    technology: ['Multipara Central Telemetry', 'Portable Bedside Echo & EEG', 'ACLS Cardiac Ambulances'],
-    doctorsCount: 15,
-    bedsCount: 75,
+    "technology": [
+      "Hormonal & Thyroid Care",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
   },
+  {
+    "id": "gastroenterology",
+    "name": "Gastroenterology",
+    "category": "Super Specialities",
+    "badge": "Endoscopy & Liver Clinic",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/general_surgery.jpg",
+    "shortDesc": "Diagnostic and therapeutic upper GI endoscopy, colonoscopy, ERCP, chronic liver disease management, and viral hepatitis treatment.",
+    "overview": "Diagnostic and therapeutic upper GI endoscopy, colonoscopy, ERCP, chronic liver disease management, and viral hepatitis treatment.",
+    "procedures": [
+      "Comprehensive Gastroenterology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Endoscopy & Liver Clinic",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "general-surgery",
+    "name": "General & Laparoscopic Surgery",
+    "category": "Super Specialities",
+    "badge": "Minimal Access & Laparoscopy",
+    "tag": "Surgical",
+    "image": "https://dbsthospital.com/images/general_surgery.jpg",
+    "shortDesc": "Advanced laparoscopic cholecystectomy, hernia repairs, appendectomy, gastrointestinal surgery, thyroid surgery, and acute surgical emergencies.",
+    "overview": "Advanced laparoscopic cholecystectomy, hernia repairs, appendectomy, gastrointestinal surgery, thyroid surgery, and acute surgical emergencies.",
+    "procedures": [
+      "Comprehensive General & Laparoscopic Surgery Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Minimal Access & Laparoscopy",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "general-medicine",
+    "name": "General Medicine",
+    "category": "Super Specialities",
+    "badge": "General Medicine & OPD",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/bst-doctor-consultation.jpg",
+    "shortDesc": "Comprehensive adult medicine, management of chronic lifestyle diseases, diabetes mellitus, hypertension, fevers, and multi-system infectious disorders.",
+    "overview": "Comprehensive adult medicine, management of chronic lifestyle diseases, diabetes mellitus, hypertension, fevers, and multi-system infectious disorders.",
+    "procedures": [
+      "Comprehensive General Medicine Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "General Medicine & OPD",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "interventional-radiology",
+    "name": "Interventional Radiology",
+    "category": "Diagnostics & Intervention",
+    "badge": "Image-Guided Interventions",
+    "tag": "Diagnostics",
+    "image": "https://dbsthospital.com/images/radiodiagnosis.jpg",
+    "shortDesc": "Minimally invasive image-guided vascular embolization, catheter drainage, tumor ablation, angiograms, and non-surgical interventions.",
+    "overview": "Minimally invasive image-guided vascular embolization, catheter drainage, tumor ablation, angiograms, and non-surgical interventions.",
+    "procedures": [
+      "Comprehensive Interventional Radiology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Image-Guided Interventions",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "medical-oncology",
+    "name": "Medical Oncology",
+    "category": "Super Specialities",
+    "badge": "Cancer Care & Chemotherapy",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/general_surgery.jpg",
+    "shortDesc": "Comprehensive cancer management with advanced systemic chemotherapy, immunotherapy, targeted biological therapy, and day-care infusion suites.",
+    "overview": "Comprehensive cancer management with advanced systemic chemotherapy, immunotherapy, targeted biological therapy, and day-care infusion suites.",
+    "procedures": [
+      "Comprehensive Medical Oncology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Cancer Care & Chemotherapy",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "nephrology",
+    "name": "Nephrology",
+    "category": "Super Specialities",
+    "badge": "Kidney Care & Hemodialysis",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/bst-icu-ward.jpg",
+    "shortDesc": "State-of-the-art dialysis center, acute and chronic kidney disease treatment, glomerulonephritis management, and pre-transplant nephrology care.",
+    "overview": "State-of-the-art dialysis center, acute and chronic kidney disease treatment, glomerulonephritis management, and pre-transplant nephrology care.",
+    "procedures": [
+      "Comprehensive Nephrology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Kidney Care & Hemodialysis",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "neurology",
+    "name": "Neurology",
+    "category": "Brain Centre",
+    "badge": "Comprehensive Stroke & Brain Care",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/bst-doctor-consultation.jpg",
+    "shortDesc": "Specialized diagnosis and treatment for acute ischemic stroke, epilepsy, Parkinsonism, neuromuscular disorders, migraines, and nerve conduction studies.",
+    "overview": "Specialized diagnosis and treatment for acute ischemic stroke, epilepsy, Parkinsonism, neuromuscular disorders, migraines, and nerve conduction studies.",
+    "procedures": [
+      "Comprehensive Neurology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Comprehensive Stroke & Brain Care",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "neurosurgery",
+    "name": "Neurosurgery",
+    "category": "Brain Centre",
+    "badge": "Brain & Spine Institute",
+    "tag": "Surgical",
+    "image": "https://dbsthospital.com/images/orthopedics.jpg",
+    "shortDesc": "Micro-neurosurgical procedures for brain tumors, neuro-vascular aneurysms, head trauma resuscitation, and minimally invasive spine surgeries.",
+    "overview": "Micro-neurosurgical procedures for brain tumors, neuro-vascular aneurysms, head trauma resuscitation, and minimally invasive spine surgeries.",
+    "procedures": [
+      "Comprehensive Neurosurgery Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Brain & Spine Institute",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "nuclear-medicine",
+    "name": "Nuclear Medicine",
+    "category": "Diagnostics & Intervention",
+    "badge": "Molecular Imaging & Radionuclide",
+    "tag": "Diagnostics",
+    "image": "https://dbsthospital.com/images/radiodiagnosis.jpg",
+    "shortDesc": "State-of-the-art molecular diagnostic imaging, PET-CT scans, thyroid radionuclide therapy, and gamma camera scans.",
+    "overview": "State-of-the-art molecular diagnostic imaging, PET-CT scans, thyroid radionuclide therapy, and gamma camera scans.",
+    "procedures": [
+      "Comprehensive Nuclear Medicine Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Molecular Imaging & Radionuclide",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "orthopaedics",
+    "name": "Orthopaedics & Joint Replacement",
+    "category": "Super Specialities",
+    "badge": "Joint Replacement & Trauma",
+    "tag": "Surgical",
+    "image": "https://dbsthospital.com/images/orthopedics.jpg",
+    "shortDesc": "Total knee and hip replacement, complex poly-trauma stabilization, arthroscopic knee/shoulder surgeries, sports injury care, and fracture clinic.",
+    "overview": "Total knee and hip replacement, complex poly-trauma stabilization, arthroscopic knee/shoulder surgeries, sports injury care, and fracture clinic.",
+    "procedures": [
+      "Comprehensive Orthopaedics & Joint Replacement Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Joint Replacement & Trauma",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "pathology",
+    "name": "Pathology & Laboratory Medicine",
+    "category": "Diagnostics & Intervention",
+    "badge": "Fully Automated Clinical Lab",
+    "tag": "Diagnostics",
+    "image": "https://dbsthospital.com/images/pathology.jpg",
+    "shortDesc": "24×7 clinical biochemistry, hematology, histopathology, cytopathology, microbiology, serology, and molecular diagnostics with barcoded accuracy.",
+    "overview": "24×7 clinical biochemistry, hematology, histopathology, cytopathology, microbiology, serology, and molecular diagnostics with barcoded accuracy.",
+    "procedures": [
+      "Comprehensive Pathology & Laboratory Medicine Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Fully Automated Clinical Lab",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "physiotherapy",
+    "name": "Physiotherapy & Rehabilitation",
+    "category": "Super Specialities",
+    "badge": "Physical Therapy & Rehab",
+    "tag": "Support",
+    "image": "https://dbsthospital.com/images/orthopedics.jpg",
+    "shortDesc": "Post-operative orthopaedic rehabilitation, stroke neuro-rehabilitation, sports injury recovery, pain management therapy, and posture correction.",
+    "overview": "Post-operative orthopaedic rehabilitation, stroke neuro-rehabilitation, sports injury recovery, pain management therapy, and posture correction.",
+    "procedures": [
+      "Comprehensive Physiotherapy & Rehabilitation Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Physical Therapy & Rehab",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "plastic-surgery",
+    "name": "Plastic Surgery",
+    "category": "Super Specialities",
+    "badge": "Reconstructive & Cosmetic Surgery",
+    "tag": "Surgical",
+    "image": "https://dbsthospital.com/images/general_surgery.jpg",
+    "shortDesc": "Reconstructive surgery for trauma wounds, post-cancer defects, burns management, cleft lip/palate repair, hand surgery, and aesthetic procedures.",
+    "overview": "Reconstructive surgery for trauma wounds, post-cancer defects, burns management, cleft lip/palate repair, hand surgery, and aesthetic procedures.",
+    "procedures": [
+      "Comprehensive Plastic Surgery Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Reconstructive & Cosmetic Surgery",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "psychiatry",
+    "name": "Psychiatry & Behavioral Sciences",
+    "category": "Brain Centre",
+    "badge": "Mental Health & Wellness",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/bst-doctor-consultation.jpg",
+    "shortDesc": "Confidential care for depression, anxiety disorders, bipolar disorder, schizophrenia, addiction de-addiction therapy, and geriatric psychiatry.",
+    "overview": "Confidential care for depression, anxiety disorders, bipolar disorder, schizophrenia, addiction de-addiction therapy, and geriatric psychiatry.",
+    "procedures": [
+      "Comprehensive Psychiatry & Behavioral Sciences Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Mental Health & Wellness",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "radiology",
+    "name": "Radiology & Imaging",
+    "category": "Diagnostics & Intervention",
+    "badge": "Advanced 24×7 Diagnostic Imaging",
+    "tag": "Diagnostics",
+    "image": "https://dbsthospital.com/images/radiodiagnosis.jpg",
+    "shortDesc": "State-of-the-art multi-slice CT, high-resolution digital X-rays, 3D/4D ultrasound, color Doppler, and computerized radiography.",
+    "overview": "State-of-the-art multi-slice CT, high-resolution digital X-rays, 3D/4D ultrasound, color Doppler, and computerized radiography.",
+    "procedures": [
+      "Comprehensive Radiology & Imaging Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Advanced 24×7 Diagnostic Imaging",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "spine-surgery",
+    "name": "Spine Surgery",
+    "category": "Brain Centre",
+    "badge": "Endoscopic & Minimally Invasive Spine",
+    "tag": "Surgical",
+    "image": "https://dbsthospital.com/images/orthopedics.jpg",
+    "shortDesc": "Discectomy for slip disc, spinal canal decompression, spinal fusion, scoliosis correction, and vertebral trauma fixation.",
+    "overview": "Discectomy for slip disc, spinal canal decompression, spinal fusion, scoliosis correction, and vertebral trauma fixation.",
+    "procedures": [
+      "Comprehensive Spine Surgery Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Endoscopic & Minimally Invasive Spine",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "surgical-oncology",
+    "name": "Surgical Oncology",
+    "category": "Super Specialities",
+    "badge": "Complex Cancer Surgery",
+    "tag": "Surgical",
+    "image": "https://dbsthospital.com/images/general_surgery.jpg",
+    "shortDesc": "Advanced surgical resections for head & neck, breast, gastrointestinal, thoracic, gynaecological, and musculoskeletal malignancies.",
+    "overview": "Advanced surgical resections for head & neck, breast, gastrointestinal, thoracic, gynaecological, and musculoskeletal malignancies.",
+    "procedures": [
+      "Comprehensive Surgical Oncology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Complex Cancer Surgery",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "tb-resp-diseases",
+    "name": "TB & Respiratory Diseases",
+    "category": "Super Specialities",
+    "badge": "Chest & Lung Health",
+    "tag": "Clinical",
+    "image": "https://dbsthospital.com/images/bst-doctor-consultation.jpg",
+    "shortDesc": "Diagnosis and management of asthma, COPD, pneumonia, tuberculosis, interstitial lung diseases, and sleep apnea testing.",
+    "overview": "Diagnosis and management of asthma, COPD, pneumonia, tuberculosis, interstitial lung diseases, and sleep apnea testing.",
+    "procedures": [
+      "Comprehensive TB & Respiratory Diseases Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Chest & Lung Health",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  },
+  {
+    "id": "urology",
+    "name": "Urology",
+    "category": "Super Specialities",
+    "badge": "Laser Kidney Stone & Prostate",
+    "tag": "Surgical",
+    "image": "https://dbsthospital.com/images/general_surgery.jpg",
+    "shortDesc": "Holmium laser lithotripsy for kidney stones, TURP for prostate enlargement, reconstructive urology, uro-oncology, and male fertility care.",
+    "overview": "Holmium laser lithotripsy for kidney stones, TURP for prostate enlargement, reconstructive urology, uro-oncology, and male fertility care.",
+    "procedures": [
+      "Comprehensive Urology Consultation & Evaluation",
+      "Advanced Diagnostic & Evidence-Based Treatment",
+      "24×7 Emergency & Inpatient Multidisciplinary Care"
+    ],
+    "technology": [
+      "Laser Kidney Stone & Prostate",
+      "NABH Quality Protocols",
+      "Digital EMR & Diagnostics"
+    ],
+    "doctorsCount": 6,
+    "bedsCount": 30
+  }
 ];
 
 export const doctorsData = [
@@ -437,3 +901,153 @@ export const testimonialsData = [
       'World-class ICU hygiene, transparent billing, and deeply compassionate doctors. NHBH feels like a global hospital right here in Jaipur.',
   },
 ];
+
+export const newsData = [
+    {
+      id: '24x7-stemi-stroke-command-launch',
+      title: 'NHBH Launches 24×7 STEMI Heart & Acute Stroke Command Centre in Jaipur',
+      category: 'Hospital Milestones',
+      date: '09 Dec 2026',
+      author: 'Dr. Arvind Singh Rathore • Cardiology Desk',
+      readTime: '3 min read',
+      summary:
+        'Equipped with Bi-Plane Digital Cath Labs and 128-Slice CT Perfusion, NHBH now guarantees Door-to-Balloon under 30 minutes for acute heart attacks and rapid thrombectomy for brain stroke.',
+      details:
+        'NIMS Heart & Brain Hospital (NHBH) has officially commissioned Rajasthan’s dedicated 24×7 STEMI & Code-Stroke Command Centre on NH-11C, Jaipur-Delhi Highway.\n\nThe unit integrates ACLS cardiac ambulances with direct Cath Lab triage, bypassing routine emergency queues so critical heart attack and acute ischemic stroke patients receive life-saving intervention well within the golden hour.\n\nWith round-the-clock interventional cardiologists, stroke neurologists, and dedicated neuro-intensivists on campus, patients from Jaipur, Sikar, Alwar, and across Northern India now have immediate access to quaternary emergency care.',
+      image: 'https://dbsthospital.com/images/cardiology.jpg',
+      isFeatured: true,
+      order: 1,
+    },
+    {
+      id: 'bi-plane-neuro-cath-lab-milestone',
+      title: '100+ Successful Brain Aneurysm & Mechanical Thrombectomy Cases Completed',
+      category: 'Medical Updates',
+      date: '04 Dec 2026',
+      author: 'NHBH Neurosciences Wing',
+      readTime: '4 min read',
+      summary:
+        'Our Interventional Neurology & Neurosurgery team celebrates a major clinical milestone in minimally invasive endovascular brain procedures with rapid 3-day discharge outcomes.',
+      details:
+        'The Brain Centre at NHBH has crossed 100 successful complex neuro-interventions, including mechanical thrombectomies for acute stroke and endovascular coiling for ruptured cerebral aneurysms.\n\nUsing Bi-Plane 3D rotational angiography and 3-Tesla Silent MRI perfusion mapping, our specialists treat delicate brain vascular lesions without open craniotomy, dramatically cutting ICU stay and accelerating neurological recovery.',
+      image: 'https://dbsthospital.com/images/radiodiagnosis.jpg',
+      isFeatured: false,
+      order: 2,
+    },
+    {
+      id: 'free-cardiac-neuro-camp',
+      title: 'Mega Cardiac, Neuro & Bone Health Screening Camp at NIMS Campus',
+      category: 'Health Camps',
+      date: '28 Nov 2026',
+      author: 'Community Outreach Cell',
+      readTime: '2 min read',
+      summary:
+        'Over 650 citizens screened with complimentary ECG, Echocardiography, Blood Sugar, and Specialist OPD consultations by senior NHBH faculty.',
+      details:
+        'Under the visionary leadership of Prof. (Dr.) Balvir S. Tomar, NHBH organized a full-day community health outreach camp offering free cardiac, neurological, orthopaedic, and diabetes screenings for families across Jaipur and nearby districts.\n\nPatients diagnosed with hypertension, arrhythmia, or early cerebrovascular risk factors were enrolled into structured preventive follow-up clinics at NHBH.',
+      image: '/images/chairman.webp',
+      isFeatured: false,
+      order: 3,
+    },
+    {
+      id: 'online-opd-video-consult',
+      title: 'All NHBH Super-Specialists Now Offer Online OPD & Video Consultations',
+      category: 'Press Release',
+      date: '20 Nov 2026',
+      author: 'NHBH Director’s Office',
+      readTime: '2 min read',
+      summary:
+        'Patients across Rajasthan and India can now book both in-person OPD slots and video consultations with NHBH Heart, Brain, and Radiodiagnosis consultants.',
+      details:
+        'As directed by the Director’s Office, all NHBH consultants across Cardiology, Neurology, Neurosurgery, Radiodiagnosis, and General Medicine now offer scheduled video consultations in addition to their regular 9:00 AM – 4:00 PM in-person OPD.\n\nOutstation patients can share MRI, CT, and angiography reports digitally and receive expert second opinions before travelling to Jaipur.',
+      image: 'https://dbsthospital.com/images/bst-doctor-consultation.jpg',
+      isFeatured: false,
+      order: 4,
+    },
+    {
+      id: 'modular-icu-upgradation',
+      title: '350+ Bedded Cardiac & Neuro Critical Care Expansion Commissioned',
+      category: 'Hospital Milestones',
+      date: '12 Nov 2026',
+      author: 'Critical Care & Anaesthesia Dept.',
+      readTime: '3 min read',
+      summary:
+        'New HEPA-filtered Modular ICUs with 1:1 critical care nursing, bedside echocardiography, and ECMO life-support now operational.',
+      details:
+        'NHBH has expanded its Level-1 Cardiac & Neuro Critical Care capacity with multipara central telemetry, CRRT dialysis support, and negative/positive-pressure isolation rooms.\n\nRound-the-clock intensivists monitor every post-operative cardiac, neurosurgical, and poly-trauma patient to ensure global NABH patient-safety benchmarks.',
+      image: 'https://dbsthospital.com/images/anesthesia.jpg',
+      isFeatured: false,
+      order: 5,
+    },
+    {
+      id: 'msk-neuroradiology-clinic',
+      title: 'Dedicated NeuroRadiology & Musculoskeletal MRI Clinic Opens at NHBH',
+      category: 'Medical Updates',
+      date: '05 Nov 2026',
+      author: 'Dr. Neeraj Rao • Radiodiagnosis',
+      readTime: '3 min read',
+      summary:
+        'High-resolution 3T MRI, Doppler, and cross-sectional CT imaging for brain, spine, sports injuries, and joint pathologies now available with rapid reporting.',
+      details:
+        'The Department of Radiodiagnosis at NHBH has launched a specialized Neuroimaging & Musculoskeletal (MSK) Imaging clinic.\n\nFocusing on MRI brain & spine, cerebrovascular imaging, sports-related ligament injuries, and vascular Doppler studies, the clinic delivers rapid, clinically correlated reports to guide precision surgical and medical care.',
+      image: '/images/hero-poster.png',
+      isFeatured: false,
+      order: 6,
+    },
+  ];
+
+export const galleryData = [
+    {
+      id: 'nhbh-reception-care',
+      title: 'NHBH Reception & 24×7 Patient Support Desk',
+      category: 'Campus & OPD',
+      caption: 'Seamless registration, billing, and dedicated patient assistance desk at NHBH Jaipur.',
+      src: '/images/hero-poster.png',
+      type: 'image',
+      order: 1,
+    },
+    {
+      id: 'nhbh-campus-walkthrough',
+      title: 'Inside NHBH: Cardiac & Neuro ICU Walkthrough',
+      category: 'Cath Lab & ICU',
+      caption: 'Live look inside our Modular ICUs, Emergency Triage, and Clinical Wing.',
+      src: '/videos/hero.mp4',
+      type: 'video',
+      order: 2,
+    },
+    {
+      id: 'founder-leadership',
+      title: 'Prof. (Dr.) Balvir S. Tomar — Founder & Hon’ble Chancellor',
+      category: 'Events & Leadership',
+      caption: 'Visionary leadership behind NIMS University Rajasthan & NIMS Heart & Brain Hospital.',
+      src: '/images/chairman.webp',
+      type: 'image',
+      order: 3,
+    },
+    {
+      id: 'nhbh-cath-lab-suite',
+      title: 'Bi-Plane Digital Cath Lab & Interventional Suite',
+      category: 'Cath Lab & ICU',
+      caption: '24×7 Primary Angioplasty and Neuro-Intervention suite for STEMI and Acute Stroke.',
+      src: 'https://dbsthospital.com/images/cardiology.jpg',
+      type: 'image',
+      order: 4,
+    },
+    {
+      id: 'nhbh-radiology-mri',
+      title: '3-Tesla Silent MRI & 128-Slice CT Imaging',
+      category: 'Cath Lab & ICU',
+      caption: 'High-precision Neuroimaging, Cardiac CT Angiography, and MSK Diagnostics.',
+      src: 'https://dbsthospital.com/images/radiodiagnosis.jpg',
+      type: 'image',
+      order: 5,
+    },
+    {
+      id: 'nhbh-opd-consultation',
+      title: 'Super-Speciality OPD & Patient Counselling Suites',
+      category: 'Campus & OPD',
+      caption: 'Dedicated Heart, Brain, and Multi-Speciality consultation chambers.',
+      src: 'https://dbsthospital.com/images/bst-doctor-consultation.jpg',
+      type: 'image',
+      order: 6,
+    },
+  ];

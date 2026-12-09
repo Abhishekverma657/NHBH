@@ -47,6 +47,8 @@ export default function Footer() {
               { label: 'About NHBH & Chairman', href: '/about' },
               { label: 'Super Specialities', href: '/specialities' },
               { label: 'Our Specialists', href: '/doctors' },
+              { label: 'News & Events', href: '/news' },
+              { label: 'Campus Gallery', href: '/gallery' },
               { label: 'Book Consultation', href: '/book-appointment' },
               { label: 'Contact & Emergency', href: '/contact-us' },
             ].map((item) => (
@@ -63,7 +65,7 @@ export default function Footer() {
         <div>
           <h4 className="text-white font-bold text-base mb-4">Centres of Excellence</h4>
           <ul className="space-y-2.5 text-sm">
-            {specialitiesData.map((s) => (
+            {specialitiesData.slice(0, 7).map((s) => (
               <li key={s.id}>
                 <Link href={`/specialities/${s.id}`} className="hover:text-white transition-colors">
                   {s.name}

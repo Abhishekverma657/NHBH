@@ -23,6 +23,7 @@ import {
   Cpu,
   Zap,
   Star,
+  MessageCircle,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import {
@@ -51,6 +52,7 @@ const SPEC_CATEGORIES = [
   'All',
   'Heart Centre',
   'Brain Centre',
+  'Super Specialities',
   'Diagnostics & Intervention',
   'Emergency & ICU',
 ];
@@ -251,10 +253,11 @@ export default function HomeView() {
     }, 5000);
   };
 
-  const filteredSpecs =
+  const filteredSpecs = (
     specFilter === 'All'
-      ? specialities
-      : specialities.filter((s) => s.category === specFilter);
+      ? specialities.slice(0, 6)
+      : specialities.filter((s) => s.category === specFilter)
+  );
 
   const filteredDocs = doctors
     .filter((d) => {
@@ -263,7 +266,7 @@ export default function HomeView() {
       if (docFilter === 'brain') return d.specialityId.includes('neuro');
       return d.specialityId.includes('critical') || d.specialityId.includes('radiology');
     })
-    .slice(0, 3);
+    .slice(0, 4);
 
   const currentTech = facilities[activeTech] || facilities[0] || facilitiesData[0];
   const currentTechSpec = TECH_SPECS[activeTech] || TECH_SPECS[0];
@@ -491,52 +494,59 @@ export default function HomeView() {
 
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
-              {filteredSpecs.map((spec) => {
-                const Icon = getSpecialityIcon(spec.id);
-                return (
-                  <motion.div
-                    key={spec.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: 8 }}
-                    transition={{ duration: 0.35, ease: EASE_FLUID }}
-                    whileHover={{ y: -4, transition: { duration: 0.22 } }}
+              {filteredSpecs.map((spec) => (
+                <motion.div
+                  key={spec.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 8 }}
+                  transition={{ duration: 0.35, ease: EASE_FLUID }}
+                  whileHover={{ y: -4, transition: { duration: 0.22 } }}
+                >
+                  <Link
+                    href={`/specialities/${spec.id}`}
+                    className="group h-full bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
                   >
-                    <Link
-                      href={`/specialities/${spec.id}`}
-                      className="group block h-full bg-white rounded-2xl p-6 border border-slate-200/80 border-t-4 border-t-[var(--nhbh-primary)] hover:border-t-[var(--nhbh-accent)] shadow-sm hover:shadow-xl transition-all"
-                    >
-                      <div className="flex items-center justify-between mb-4">
-                        <div
-                          className="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform"
-                          style={{ background: 'var(--nhbh-primary)' }}
-                        >
-                          <Icon size={22} />
-                        </div>
-                        <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-rose-50 text-[var(--nhbh-accent)]">
-                          {spec.category}
+                    <div>
+                      <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                        <img
+                          src={spec.image || '/images/hero-poster.png'}
+                          alt={spec.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        {spec.badge && (
+                          <span className="absolute top-3 left-3 bg-[#0F2942]/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm">
+                            {spec.badge}
+                          </span>
+                        )}
+                        <span className="absolute top-3 right-3 bg-white/95 text-[var(--nhbh-accent)] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                          {spec.tag || 'Clinical'}
                         </span>
                       </div>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[var(--nhbh-primary)] transition-colors mb-2">
-                        {spec.name}
-                      </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                        {spec.shortDesc}
-                      </p>
-                      <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
-                        <span>{spec.doctorsCount} Specialists • {spec.bedsCount} Beds</span>
-                        <span
-                          className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
-                          style={{ color: 'var(--nhbh-accent)' }}
-                        >
-                          Explore <ArrowRight size={14} />
-                        </span>
+                      <div className="p-6">
+                        <h3 className="text-lg font-extrabold text-[var(--nhbh-primary)] group-hover:text-[var(--nhbh-accent)] transition-colors mb-2 leading-snug">
+                          {spec.name}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                          {spec.shortDesc}
+                        </p>
                       </div>
-                    </Link>
-                  </motion.div>
-                );
-              })}
+                    </div>
+                    <div className="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                      <span>{spec.category}</span>
+                      <span
+                        className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                        style={{ color: 'var(--nhbh-accent)' }}
+                      >
+                        Explore <ArrowRight size={14} />
+                      </span>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
             </AnimatePresence>
           </motion.div>
         </div>
@@ -803,7 +813,7 @@ export default function HomeView() {
             </div>
           </FadeInUp>
 
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <AnimatePresence mode="popLayout">
               {filteredDocs.map((doc) => (
                 <motion.div
@@ -813,86 +823,77 @@ export default function HomeView() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96, y: 8 }}
                   transition={{ duration: 0.35, ease: EASE_FLUID }}
-                  whileHover={{ y: -4, transition: { duration: 0.22 } }}
+                  className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"
                 >
-                  <div className="h-full rounded-2xl border border-slate-200 p-6 bg-[var(--nhbh-surface)] hover:bg-white hover:shadow-xl transition-all flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <div className="flex items-center gap-3">
-                          {doc.image ? (
-                            <img
-                              src={doc.image}
-                              alt={doc.name}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-14 h-14 rounded-2xl object-cover object-top shadow-sm ring-2 ring-rose-500/20 shrink-0"
-                            />
-                          ) : (
-                            <div
-                              className="w-11 h-11 rounded-full flex items-center justify-center text-white text-xs font-extrabold shadow-sm ring-2 ring-rose-500/20 shrink-0"
-                              style={{
-                                background:
-                                  'linear-gradient(135deg, var(--nhbh-primary) 0%, var(--nhbh-primary-light) 100%)',
-                              }}
-                            >
-                              {doc.name
-                                .replace('Dr. ', '')
-                                .split(' ')
-                                .slice(0, 2)
-                                .map((n) => n[0])
-                                .join('')}
-                            </div>
-                          )}
-                          <span className="text-xs font-bold px-3 py-1 rounded-full bg-white border border-slate-200 text-[var(--nhbh-primary)]">
-                            {doc.experience} Exp
-                          </span>
+                  <div>
+                    <Link
+                      href={`/doctors/${doc.id}`}
+                      className="block relative aspect-[4/3] bg-slate-100 overflow-hidden"
+                    >
+                      {doc.image ? (
+                        <img
+                          src={doc.image}
+                          alt={doc.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div
+                          className="w-full h-full flex items-center justify-center text-white text-3xl font-extrabold"
+                          style={{
+                            background:
+                              'linear-gradient(135deg, var(--nhbh-primary) 0%, var(--nhbh-primary-light) 100%)',
+                          }}
+                        >
+                          {doc.name
+                            .replace('Dr. ', '')
+                            .split(' ')
+                            .slice(0, 2)
+                            .map((n) => n[0])
+                            .join('')}
                         </div>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/70">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 nhbh-live-dot" />
-                          OPD
-                        </span>
-                      </div>
-                      <Link href={`/doctors/${doc.id}`} className="block group/doc">
-                        <h3 className="text-lg font-extrabold text-slate-900 group-hover/doc:text-[var(--nhbh-primary)] transition-colors">
+                      )}
+                      <span className="absolute top-3 right-3 bg-[#172A34]/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm shadow-xs">
+                        {doc.experience ? doc.experience : doc.department}
+                      </span>
+                    </Link>
+
+                    <div className="p-4 sm:p-5 space-y-2">
+                      <Link href={`/doctors/${doc.id}`} className="block">
+                        <h3
+                          className="text-base font-extrabold leading-snug group-hover:underline"
+                          style={{ color: 'var(--nhbh-accent)' }}
+                        >
                           {doc.name}
                         </h3>
                       </Link>
-                      <p className="text-xs font-bold text-[var(--nhbh-accent)] mt-1">
-                        {doc.designation}
+                      <p className="text-xs font-medium text-slate-600 line-clamp-1">
+                        {doc.qualification || doc.designation}
                       </p>
-                      <p className="text-xs text-slate-500 mt-1">{doc.qualification}</p>
-                      <div className="flex flex-wrap gap-1.5 mt-4">
-                        {(doc.expertise || []).map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700"
-                          >
-                            {tag}
-                          </span>
-                        ))}
+                      <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-600">
+                        <Clock size={12} className="text-slate-400 shrink-0" />
+                        <span className="truncate">{doc.timing || 'Mon – Sat: 9:00 AM – 4:00 PM'}</span>
                       </div>
                     </div>
-                    <div className="pt-5 mt-5 border-t border-slate-200/80 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-xs text-slate-600 font-medium">
-                        <Clock size={12} />
-                        {doc.timing}
-                      </span>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <Link
-                          href={`/doctors/${doc.id}`}
-                          className="text-xs font-bold px-3 py-2 rounded-lg border border-slate-200 bg-white text-[var(--nhbh-primary)] hover:bg-slate-50 transition-colors"
-                        >
-                          Profile
-                        </Link>
-                        <Link
-                          href="/book-appointment"
-                          className="text-xs font-bold px-3.5 py-2 rounded-lg text-white hover:opacity-95 transition-opacity"
-                          style={{ background: 'var(--nhbh-primary)' }}
-                        >
-                          Book OPD
-                        </Link>
-                      </div>
-                    </div>
+                  </div>
+
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 grid grid-cols-2 gap-2">
+                    <Link
+                      href={`/doctors/${doc.id}`}
+                      className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors"
+                    >
+                      <span>Profile</span>
+                      <ArrowRight size={12} />
+                    </Link>
+                    <Link
+                      href="/book-appointment"
+                      className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl text-xs font-bold text-white hover:opacity-95 transition-opacity"
+                      style={{ background: 'var(--nhbh-accent)' }}
+                    >
+                      <MessageCircle size={12} />
+                      <span>Consult</span>
+                    </Link>
                   </div>
                 </motion.div>
               ))}
