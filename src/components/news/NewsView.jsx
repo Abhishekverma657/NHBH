@@ -4,22 +4,26 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, ArrowRight, Sparkles, Clock, User } from 'lucide-react';
-import { newsData } from '../../data/hospitalData';
 import { EASE_FLUID } from '../motion/SmoothMotion';
 import { fetchPublicNews } from '../../lib/publicApi';
+import { CardGridShimmer } from '../ui/ShimmerSkeletons';
 
 const CATEGORIES = ['All', 'Hospital Milestones', 'Medical Updates', 'Health Camps', 'Press Release'];
 
 export default function NewsView() {
-  const [news, setNews] = useState(newsData);
+  const [news, setNews] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState('All');
 
   useEffect(() => {
     fetchPublicNews()
       .then((res) => {
-        if (res?.news?.length) setNews(res.news);
+        setNews(res?.news || []);
       })
-      .catch(() => {});
+      .catch(() => {
+        setNews([]);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   const filtered =
@@ -58,9 +62,17 @@ export default function NewsView() {
           })}
         </div>
         <span className="text-xs font-bold text-slate-500">
-          {filtered.length} {filtered.length === 1 ? 'Article' : 'Articles'}
+          {loading ? 'Loading...' : `${filtered.length} ${filtered.length === 1 ? 'Article' : 'Articles'}`}
         </span>
       </div>
+
+      {loading ? (
+        <CardGridShimmer count={3} cols="lg:grid-cols-3" aspect="aspect-[16/10]" />
+      ) : filtered.length === 0 ? (
+        <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200 text-sm font-semibold text-slate-600">
+          No news articles published yet.
+        </div>
+      ) : null}
 
       {/* Featured Lead Story (Full Link — No Popup) */}
       {featured && (

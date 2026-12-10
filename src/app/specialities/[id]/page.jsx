@@ -1,5 +1,5 @@
 import React from 'react';
-import { specialitiesData, doctorsData } from '../../../data/hospitalData';
+import { specialitiesData } from '../../../data/hospitalData';
 import SpecialityDetailView from '../../../components/specialities/SpecialityDetailView';
 
 export async function generateMetadata({ params }) {
@@ -15,13 +15,5 @@ export async function generateMetadata({ params }) {
 
 export default async function SpecialityDetailPage({ params }) {
   const { id } = await params;
-  const initialSpec = specialitiesData.find((s) => s.id === id) || null;
-  const initialDoctors = doctorsData.filter((d) => d.specialityId === id);
-  return (
-    <SpecialityDetailView
-      specialityId={id}
-      initialSpec={initialSpec}
-      initialDoctors={initialDoctors}
-    />
-  );
+  return <SpecialityDetailView specialityId={id} />;
 }

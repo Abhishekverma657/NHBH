@@ -4,22 +4,26 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, ArrowRight, MessageCircle } from 'lucide-react';
-import { specialitiesData } from '../../data/hospitalData';
 import { EASE_FLUID } from '../motion/SmoothMotion';
 import { fetchPublicSpecialities } from '../../lib/publicApi';
 import { getWhatsAppUrl } from '../../config/siteConfig';
+import { CardGridShimmer } from '../ui/ShimmerSkeletons';
 
 export default function SpecialitiesDirectory() {
-  const [specialities, setSpecialities] = useState(specialitiesData);
+  const [specialities, setSpecialities] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState('All');
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     fetchPublicSpecialities()
       .then((res) => {
-        if (res?.specialities?.length) setSpecialities(res.specialities);
+        setSpecialities(res?.specialities || []);
       })
-      .catch(() => {});
+      .catch(() => {
+        setSpecialities([]);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   const categories = [
@@ -85,7 +89,9 @@ export default function SpecialitiesDirectory() {
       </div>
 
       {/* Cards matching DBST Hospital Design */}
-      {filtered.length === 0 ? (
+      {loading ? (
+        <CardGridShimmer count={6} cols="lg:grid-cols-3" aspect="aspect-[16/10]" />
+      ) : filtered.length === 0 ? (
         <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200">
           <p className="text-slate-600 font-semibold">No departments match your search.</p>
           <button

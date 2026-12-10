@@ -19,36 +19,31 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
-import { doctorsData } from '../../data/hospitalData';
 import { fetchPublicDoctorById } from '../../lib/publicApi';
 import { EASE_FLUID } from '../motion/SmoothMotion';
+import { HeroDetailShimmer } from '../ui/ShimmerSkeletons';
 
 function isValidVal(v) {
   return Boolean(v && String(v).trim() && String(v).trim().toUpperCase() !== 'NA');
 }
 
-export default function DoctorDetailView({ doctorId, initialDoctor }) {
-  const [doctor, setDoctor] = useState(
-    initialDoctor || doctorsData.find((d) => d.id === doctorId) || null
-  );
-  const [loading, setLoading] = useState(!initialDoctor);
+export default function DoctorDetailView({ doctorId }) {
+  const [doctor, setDoctor] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchPublicDoctorById(doctorId)
       .then((res) => {
-        if (res?.doctor) setDoctor(res.doctor);
+        setDoctor(res?.doctor || null);
       })
-      .catch(() => {})
+      .catch(() => {
+        setDoctor(null);
+      })
       .finally(() => setLoading(false));
   }, [doctorId]);
 
-  if (loading && !doctor) {
-    return (
-      <div className="nhbh-container py-24 text-center">
-        <div className="w-8 h-8 border-4 border-[var(--nhbh-primary)] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs font-bold text-slate-500 mt-3">Loading Specialist Profile...</p>
-      </div>
-    );
+  if (loading) {
+    return <HeroDetailShimmer />;
   }
 
   if (!doctor) {

@@ -3,36 +3,30 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Clock, User, ArrowRight, PhoneCall } from 'lucide-react';
-import { newsData } from '../../data/hospitalData';
 import { siteConfig } from '../../config/siteConfig';
 import { fetchPublicNewsById } from '../../lib/publicApi';
+import { HeroDetailShimmer } from '../ui/ShimmerSkeletons';
 
-export default function NewsDetailView({ newsId, initialArticle, initialRelated }) {
-  const [article, setArticle] = useState(
-    initialArticle || newsData.find((n) => n.id === newsId) || null
-  );
-  const [related, setRelated] = useState(
-    initialRelated || newsData.filter((n) => n.id !== newsId).slice(0, 3)
-  );
-  const [loading, setLoading] = useState(!initialArticle);
+export default function NewsDetailView({ newsId }) {
+  const [article, setArticle] = useState(null);
+  const [related, setRelated] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchPublicNewsById(newsId)
       .then((res) => {
-        if (res?.article) setArticle(res.article);
-        if (res?.related) setRelated(res.related);
+        setArticle(res?.article || null);
+        setRelated(res?.related || []);
       })
-      .catch(() => {})
+      .catch(() => {
+        setArticle(null);
+        setRelated([]);
+      })
       .finally(() => setLoading(false));
   }, [newsId]);
 
-  if (loading && !article) {
-    return (
-      <div className="nhbh-container py-24 text-center">
-        <div className="w-8 h-8 border-4 border-[var(--nhbh-primary)] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs font-bold text-slate-500 mt-3">Loading Article...</p>
-      </div>
-    );
+  if (loading) {
+    return <HeroDetailShimmer />;
   }
 
   if (!article) {

@@ -3,36 +3,30 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Cpu, Calendar, ArrowLeft, PhoneCall } from 'lucide-react';
-import { specialitiesData, doctorsData } from '../../data/hospitalData';
 import { siteConfig } from '../../config/siteConfig';
 import { fetchPublicSpecialityById } from '../../lib/publicApi';
+import { HeroDetailShimmer } from '../ui/ShimmerSkeletons';
 
-export default function SpecialityDetailView({ specialityId, initialSpec, initialDoctors }) {
-  const [spec, setSpec] = useState(
-    initialSpec || specialitiesData.find((s) => s.id === specialityId) || null
-  );
-  const [deptDoctors, setDeptDoctors] = useState(
-    initialDoctors || doctorsData.filter((d) => d.specialityId === specialityId)
-  );
-  const [loading, setLoading] = useState(!initialSpec);
+export default function SpecialityDetailView({ specialityId }) {
+  const [spec, setSpec] = useState(null);
+  const [deptDoctors, setDeptDoctors] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchPublicSpecialityById(specialityId)
       .then((res) => {
-        if (res?.speciality) setSpec(res.speciality);
-        if (res?.doctors) setDeptDoctors(res.doctors);
+        setSpec(res?.speciality || null);
+        setDeptDoctors(res?.doctors || []);
       })
-      .catch(() => {})
+      .catch(() => {
+        setSpec(null);
+        setDeptDoctors([]);
+      })
       .finally(() => setLoading(false));
   }, [specialityId]);
 
-  if (loading && !spec) {
-    return (
-      <div className="nhbh-container py-24 text-center">
-        <div className="w-8 h-8 border-4 border-[var(--nhbh-primary)] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs font-bold text-slate-500 mt-3">Loading Department Details...</p>
-      </div>
-    );
+  if (loading) {
+    return <HeroDetailShimmer />;
   }
 
   if (!spec) {

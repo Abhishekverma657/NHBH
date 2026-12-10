@@ -4,20 +4,24 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Clock, ArrowRight, MessageCircle } from 'lucide-react';
-import { doctorsData } from '../../data/hospitalData';
 import { EASE_FLUID } from '../motion/SmoothMotion';
 import { fetchPublicDoctors } from '../../lib/publicApi';
+import { CardGridShimmer } from '../ui/ShimmerSkeletons';
 
 export default function DoctorsDirectory() {
-  const [doctors, setDoctors] = useState(doctorsData);
+  const [doctors, setDoctors] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     fetchPublicDoctors()
       .then((docRes) => {
-        if (docRes?.doctors?.length) setDoctors(docRes.doctors);
+        setDoctors(docRes?.doctors || []);
       })
-      .catch(() => {});
+      .catch(() => {
+        setDoctors([]);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   const filtered = doctors.filter((doc) => {
@@ -35,7 +39,9 @@ export default function DoctorsDirectory() {
       {/* Clean Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-sm font-bold text-slate-600">
-          Showing {filtered.length} {filtered.length === 1 ? 'Specialist' : 'Specialists'}
+          {loading
+            ? 'Loading specialists...'
+            : `Showing ${filtered.length} ${filtered.length === 1 ? 'Specialist' : 'Specialists'}`}
         </p>
         <div className="relative w-full sm:w-80">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -49,18 +55,25 @@ export default function DoctorsDirectory() {
         </div>
       </div>
 
-      {/* Flat 4-Column DBST-Style Doctor Cards */}
-      {filtered.length === 0 ? (
+      {loading ? (
+        <CardGridShimmer count={8} cols="lg:grid-cols-4" aspect="aspect-[4/3]" />
+      ) : filtered.length === 0 ? (
         <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200">
-          <p className="text-slate-600 font-semibold">No specialists found matching your search.</p>
-          <button
-            type="button"
-            onClick={() => setQuery('')}
-            className="mt-3 px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
-            style={{ background: 'var(--nhbh-primary)' }}
-          >
-            Show All Specialists
-          </button>
+          <p className="text-slate-600 font-semibold">
+            {doctors.length === 0
+              ? 'No specialists available at the moment.'
+              : 'No specialists found matching your search.'}
+          </p>
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="mt-3 px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
+              style={{ background: 'var(--nhbh-primary)' }}
+            >
+              Show All Specialists
+            </button>
+          )}
         </div>
       ) : (
         <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -76,7 +89,6 @@ export default function DoctorsDirectory() {
                 className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  {/* Large Top Portrait + Top-Right Pill */}
                   <Link
                     href={`/doctors/${doc.id}`}
                     className="block relative aspect-[4/3] bg-slate-100 overflow-hidden"
@@ -129,7 +141,6 @@ export default function DoctorsDirectory() {
                   </div>
                 </div>
 
-                {/* 2-Button Footer: Profile -> & Consult */}
                 <div className="px-4 sm:px-5 pb-4 sm:pb-5 grid grid-cols-2 gap-2">
                   <Link
                     href={`/doctors/${doc.id}`}

@@ -15,6 +15,5 @@ export async function generateMetadata({ params }) {
 
 export default async function DoctorDetailPage({ params }) {
   const { id } = await params;
-  const initialDoctor = doctorsData.find((d) => d.id === id) || null;
-  return <DoctorDetailView doctorId={id} initialDoctor={initialDoctor} />;
+  return <DoctorDetailView doctorId={id} />;
 }

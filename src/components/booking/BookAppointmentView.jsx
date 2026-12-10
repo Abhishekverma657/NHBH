@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { Calendar, CheckCircle2, PhoneCall } from 'lucide-react';
-import { specialitiesData, doctorsData } from '../../data/hospitalData';
 import { siteConfig } from '../../config/siteConfig';
 import {
   fetchPublicDoctors,
@@ -11,10 +10,10 @@ import {
 } from '../../lib/publicApi';
 
 export default function BookAppointmentView() {
-  const [specialities, setSpecialities] = useState(specialitiesData);
-  const [doctors, setDoctors] = useState(doctorsData);
+  const [specialities, setSpecialities] = useState([]);
+  const [doctors, setDoctors] = useState([]);
   const [form, setForm] = useState({
-    specialityId: specialitiesData[0].id,
+    specialityId: '',
     doctorId: '',
     date: '',
     name: '',
@@ -25,8 +24,12 @@ export default function BookAppointmentView() {
   useEffect(() => {
     Promise.all([fetchPublicSpecialities(), fetchPublicDoctors()])
       .then(([specRes, docRes]) => {
-        if (specRes?.specialities?.length) setSpecialities(specRes.specialities);
-        if (docRes?.doctors?.length) setDoctors(docRes.doctors);
+        const specs = specRes?.specialities || [];
+        setSpecialities(specs);
+        if (specs.length) {
+          setForm((prev) => ({ ...prev, specialityId: prev.specialityId || specs[0].id }));
+        }
+        setDoctors(docRes?.doctors || []);
       })
       .catch(() => {});
   }, []);

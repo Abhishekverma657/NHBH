@@ -3,23 +3,27 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Expand, Play, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { galleryData } from '../../data/hospitalData';
 import { EASE_FLUID } from '../motion/SmoothMotion';
 import { fetchPublicGallery } from '../../lib/publicApi';
+import { CardGridShimmer } from '../ui/ShimmerSkeletons';
 
 const CATEGORIES = ['All', 'Campus & OPD', 'Cath Lab & ICU', 'Events & Leadership'];
 
 export default function GalleryView() {
-  const [items, setItems] = useState(galleryData);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState('All');
   const [activeIndex, setActiveIndex] = useState(null);
 
   useEffect(() => {
     fetchPublicGallery()
       .then((res) => {
-        if (res?.gallery?.length) setItems(res.gallery);
+        setItems(res?.gallery || []);
       })
-      .catch(() => {});
+      .catch(() => {
+        setItems([]);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   const filtered =
@@ -70,12 +74,19 @@ export default function GalleryView() {
           })}
         </div>
         <span className="text-xs font-bold text-slate-500">
-          Showing {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
+          {loading ? 'Loading...' : `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`}
         </span>
       </div>
 
       {/* Balanced 3-Column Visual Gallery Grid */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      {loading ? (
+        <CardGridShimmer count={6} cols="lg:grid-cols-3" aspect="aspect-[4/3]" />
+      ) : filtered.length === 0 ? (
+        <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200 text-sm font-semibold text-slate-600">
+          No gallery items available yet.
+        </div>
+      ) : (
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
         <AnimatePresence mode="popLayout">
           {filtered.map((item, idx) => (
             <motion.div
@@ -142,6 +153,7 @@ export default function GalleryView() {
           ))}
         </AnimatePresence>
       </motion.div>
+      )}
 
       {/* Lightbox Modal with Prev / Next */}
       <AnimatePresence>

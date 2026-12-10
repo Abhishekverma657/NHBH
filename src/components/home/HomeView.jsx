@@ -26,19 +26,14 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
-import {
-  chairmanData,
-  specialitiesData,
-  doctorsData,
-  facilitiesData,
-  testimonialsData,
-} from '../../data/hospitalData';
+import { chairmanData, facilitiesData } from '../../data/hospitalData';
 import {
   FadeInUp,
   AnimatedStatValue,
   EASE_FLUID,
 } from '../motion/SmoothMotion';
 import { fetchPublicHome, submitAppointmentRequest } from '../../lib/publicApi';
+import { CardGridShimmer } from '../ui/ShimmerSkeletons';
 
 function getSpecialityIcon(id) {
   if (id.includes('cardio') || id.includes('ctvs')) return HeartPulse;
@@ -202,11 +197,12 @@ function TechBgAnimation({ index }) {
 }
 
 export default function HomeView() {
-  const [specialities, setSpecialities] = useState(specialitiesData);
-  const [doctors, setDoctors] = useState(doctorsData);
+  const [specialities, setSpecialities] = useState([]);
+  const [doctors, setDoctors] = useState([]);
   const [facilities, setFacilities] = useState(facilitiesData);
-  const [testimonials, setTestimonials] = useState(testimonialsData);
+  const [testimonials, setTestimonials] = useState([]);
   const [liveSettings, setLiveSettings] = useState(null);
+  const [loadingHome, setLoadingHome] = useState(true);
 
   const [callbackForm, setCallbackForm] = useState({
     name: '',
@@ -222,15 +218,18 @@ export default function HomeView() {
   useEffect(() => {
     fetchPublicHome()
       .then((data) => {
-        if (data?.specialities?.length) setSpecialities(data.specialities);
-        if (data?.doctors?.length) setDoctors(data.doctors);
+        setSpecialities(data?.specialities || []);
+        setDoctors(data?.doctors || []);
         if (data?.facilities?.length) setFacilities(data.facilities);
-        if (data?.testimonials?.length) setTestimonials(data.testimonials);
+        setTestimonials(data?.testimonials || []);
         if (data?.settings) setLiveSettings(data.settings);
       })
       .catch(() => {
-        // Fallback to static hospitalData silently if backend is offline
-      });
+        setSpecialities([]);
+        setDoctors([]);
+        setTestimonials([]);
+      })
+      .finally(() => setLoadingHome(false));
   }, []);
 
   const handleCallbackSubmit = async (e) => {
@@ -492,7 +491,10 @@ export default function HomeView() {
             })}
           </div>
 
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {loadingHome ? (
+            <CardGridShimmer count={6} cols="lg:grid-cols-3" aspect="aspect-[16/10]" />
+          ) : (
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
               {filteredSpecs.map((spec) => (
                 <motion.div
@@ -549,6 +551,7 @@ export default function HomeView() {
               ))}
             </AnimatePresence>
           </motion.div>
+          )}
         </div>
       </section>
 
@@ -813,7 +816,10 @@ export default function HomeView() {
             </div>
           </FadeInUp>
 
-          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {loadingHome ? (
+            <CardGridShimmer count={4} cols="lg:grid-cols-4" aspect="aspect-[4/3]" />
+          ) : (
+            <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <AnimatePresence mode="popLayout">
               {filteredDocs.map((doc) => (
                 <motion.div
@@ -899,6 +905,7 @@ export default function HomeView() {
               ))}
             </AnimatePresence>
           </motion.div>
+          )}
         </div>
       </section>
 

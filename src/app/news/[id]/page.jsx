@@ -15,13 +15,5 @@ export async function generateMetadata({ params }) {
 
 export default async function NewsDetailPage({ params }) {
   const { id } = await params;
-  const initialArticle = newsData.find((n) => n.id === id) || null;
-  const initialRelated = newsData.filter((n) => n.id !== id).slice(0, 3);
-  return (
-    <NewsDetailView
-      newsId={id}
-      initialArticle={initialArticle}
-      initialRelated={initialRelated}
-    />
-  );
+  return <NewsDetailView newsId={id} />;
 }
