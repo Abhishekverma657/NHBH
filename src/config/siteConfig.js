@@ -39,8 +39,8 @@ export const siteConfig = {
     instagramUrl:
       'https://www.instagram.com/nhbh_hospital?bqrl=MW83YmtpbWhzb2VoYQ%3D%3D&utm_source=qr',
     address:
-      'Dr. B.S. Tomar City, NH-11C, Jaipur-Delhi Highway, Jaipur - 303121, Rajasthan, India',
-    mapsUrl: 'https://maps.google.com/?q=NIMS+Hospital+Jaipur',
+      'B28, 29, Govind Marg, Raja Park, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302004',
+    mapsUrl: 'https://maps.google.com/?cid=16043875573496643124',
     opdHours: 'Mon – Sat: 09:00 AM – 04:00 PM',
     emergencyHours: 'Open 24×7 (365 Days)',
   },

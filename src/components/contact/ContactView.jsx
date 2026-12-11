@@ -53,7 +53,14 @@ export default function ContactView() {
 
           <div className="flex items-start gap-3">
             <MapPin size={18} className="text-[var(--nhbh-accent)] mt-1 shrink-0" />
-            <p className="text-sm text-slate-600">{siteConfig.contact.address}</p>
+            <a
+              href={siteConfig.contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-slate-600 hover:text-[var(--nhbh-primary)] hover:underline"
+            >
+              {siteConfig.contact.address}
+            </a>
           </div>
 
           <div className="flex items-center gap-3 text-xs text-slate-500">

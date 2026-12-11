@@ -80,7 +80,14 @@ export default function Footer() {
           <h4 className="text-white font-bold text-base mb-4">Campus &amp; 24×7 Desk</h4>
           <div className="flex items-start gap-2.5 text-slate-400">
             <MapPin size={16} className="shrink-0 mt-0.5 text-[var(--nhbh-accent)]" />
-            <span>{siteConfig.contact.address}</span>
+            <a
+              href={siteConfig.contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              {siteConfig.contact.address}
+            </a>
           </div>
           <div className="flex items-start gap-2.5">
             <PhoneCall size={16} className="shrink-0 mt-0.5 text-[var(--nhbh-accent)]" />

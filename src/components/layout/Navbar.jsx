@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
-import { PhoneCall, Calendar, Menu, X, MapPin, Clock } from 'lucide-react';
+import { PhoneCall, Calendar, Menu, X, MapPin, Clock, Navigation } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 
 export default function Navbar() {
@@ -50,15 +50,25 @@ export default function Navbar() {
             </span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-4 text-slate-200">
+          <div className="hidden sm:flex items-center gap-3 text-slate-200">
             <a
               href={siteConfig.contact.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
-              <MapPin size={13} />
-              <span>NH-11C, Jaipur</span>
+              <MapPin size={13} className="text-rose-400" />
+              <span>B28, 29, Govind Marg, Raja Park, Jaipur</span>
+            </a>
+            <a
+              href={siteConfig.contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] transition-colors"
+              title="Open in Google Maps"
+            >
+              <Navigation size={11} className="text-amber-300" />
+              <span>Google Maps</span>
             </a>
           </div>
         </div>

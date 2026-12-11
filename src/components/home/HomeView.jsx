@@ -370,7 +370,7 @@ export default function HomeView() {
     <div>
       {/* 1. CRYSTAL-CLEAR VIDEO HERO WITH LEFT-OVERLAY FORM ON DESKTOP */}
       <section
-        className="relative w-full h-[320px] sm:h-[400px] lg:h-[560px] overflow-hidden"
+        className="relative w-full h-[64vh] min-h-[470px] sm:h-[66vh] sm:min-h-[500px] lg:h-[580px] lg:min-h-[560px] overflow-hidden"
         style={{ backgroundColor: 'var(--nhbh-primary-dark)' }}
       >
         <video
@@ -405,7 +405,7 @@ export default function HomeView() {
       </section>
 
       {/* 2. MOBILE/TABLET OVERLAPPING CALL-BACK CARD + STATS BELOW */}
-      <section className="relative z-20 -mt-16 sm:-mt-20 lg:mt-0 pt-0 lg:pt-8 pb-10 bg-white border-b border-slate-100">
+      <section className="relative z-20 -mt-12 sm:-mt-16 lg:mt-0 pt-0 lg:pt-8 pb-10 bg-white border-b border-slate-100">
         <div className="nhbh-container space-y-8">
           {/* Mobile/Tablet only: Overlapping Call-back Card */}
           <div className="lg:hidden">{callbackCard}</div>
