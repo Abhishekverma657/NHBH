@@ -1051,3 +1051,66 @@ export const galleryData = [
       order: 6,
     },
   ];
+
+  export const aboutHospitalData = {
+    bannerImage: '/images/about/nhbh-hospital-about-us.webp',
+    vision: {
+      title: 'Our Vision',
+      subtitle: 'Setting New Benchmarks in Cardiac & Neurological Care',
+      description:
+        'At NIMS Brain and Heart Hospital, our vision is to set new benchmarks in cardiology and neuro care in Jaipur at par and beyond that available across the globe. We strive to set a new standard through our commitment to clinical excellence, patient-centered service, and state-of-the-art infrastructure. We envision being a leading healthcare destination for patients seeking comprehensive, cutting-edge heart and brain care.',
+      image: '/images/about/our-vision-indian-cardiac-care-unit.jpeg',
+    },
+    resilience: {
+      title: 'Stay Resilient & Patient',
+      description:
+        'NIMS Heart and Brain Hospital, where compassionate care meets advanced treatments for your well-being. Trust in our expertise and commitment to your health.',
+      image: '/images/about/stay-resilient-compassionate-care.jpeg',
+    },
+    history: [
+      {
+        period: '2000 – 2010',
+        title: 'Founding Years',
+        description:
+          'NHBH was established with the vision of providing specialized heart and brain care. The initial 100-bed facility quickly became known for its compassionate service and expert medical staff.',
+      },
+      {
+        period: '2011 – 2020',
+        title: 'Expansion & Growth',
+        description:
+          'Over the next decade, NHBH expanded into a 250+ bed super-speciality hospital, introducing advanced surgical suites, dedicated Cardiac & Neuro ICUs, and precision robotic surgical programs.',
+      },
+      {
+        period: '2021 – Present',
+        title: 'Modern Era & Innovation',
+        description:
+          'NHBH has embraced cutting-edge technologies, including bi-plane Cath Labs, 3-Tesla Silent MRI, 128-Slice CT, telemedicine services, and continuous clinical research initiatives.',
+      },
+    ],
+    communityImpact: {
+      title: 'Making a Difference: Our Community Impact',
+      description:
+        'We believe in giving back to the community. Through our Health Camps, Educational Workshops, and Volunteer Programs, NHBH actively engages in promoting public health and wellness, ensuring that quality healthcare is accessible to all.',
+      image: '/images/about/community-impact.jpg',
+      initiatives: [
+        'Village Health Camps organized by our specialist doctors',
+        'Educational Workshops for Community Heart & Stroke Awareness',
+        'Volunteer Programs in Action across Rajasthan',
+      ],
+    },
+    awards: [
+      {
+        title: 'Top Neurology Specialist Hospital in Rajasthan 2023',
+        body: 'HealthCare Leaders Forum',
+      },
+      {
+        title: 'Excellence in Cardiac & Emergency Intervention',
+        body: 'Medical Excellence Awards',
+      },
+      {
+        title: 'NABH Accredited Quality & Patient Safety Standards',
+        body: 'Healthcare Achievement Awards',
+      },
+    ],
+  };
+

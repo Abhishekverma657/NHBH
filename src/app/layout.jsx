@@ -21,8 +21,8 @@ export const metadata = {
   },
   description: siteConfig.brand.description,
   icons: {
-    icon: [{ url: '/logo.webp', type: 'image/webp' }],
-    apple: [{ url: '/logo.webp' }],
+    icon: [{ url: '/favicon.png', type: 'image/png' }],
+    apple: [{ url: '/favicon.png' }],
   },
   openGraph: {
     title: siteConfig.brand.name,

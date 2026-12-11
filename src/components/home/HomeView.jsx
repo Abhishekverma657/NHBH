@@ -24,6 +24,7 @@ import {
   Zap,
   Star,
   MessageCircle,
+  BedDouble,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { chairmanData, facilitiesData } from '../../data/hospitalData';
@@ -276,7 +277,7 @@ export default function HomeView() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: EASE_FLUID }}
-      className="w-full lg:w-[390px] rounded-3xl p-5 sm:p-6 text-slate-900 shadow-[0_20px_50px_rgba(15,41,66,0.18)] border border-white/50 ring-1 ring-inset ring-white/40 bg-[#F4F7FB]/65 backdrop-blur-2xl"
+      className="w-full lg:w-[440px] xl:w-[470px] rounded-3xl p-5 sm:p-7 text-white shadow-[0_16px_48px_rgba(0,0,0,0.32)] border border-white/35 bg-slate-950/25 backdrop-blur-xl"
     >
       <AnimatePresence mode="wait">
         {submitted ? (
@@ -288,8 +289,8 @@ export default function HomeView() {
             transition={{ duration: 0.3, ease: EASE_FLUID }}
             className="py-8 text-center space-y-2"
           >
-            <CheckCircle2 size={38} className="mx-auto text-emerald-500" />
-            <p className="font-bold text-sm sm:text-base text-slate-900">
+            <CheckCircle2 size={38} className="mx-auto text-emerald-400" />
+            <p className="font-bold text-sm sm:text-base text-white">
               Callback Scheduled! Our team will get back to you soon.
             </p>
           </motion.div>
@@ -303,7 +304,7 @@ export default function HomeView() {
             className="space-y-3.5"
           >
             {/* Card Header */}
-            <div className="flex items-center gap-3.5 pb-3 border-b border-slate-900/10">
+            <div className="flex items-center gap-3.5 pb-3 border-b border-white/20">
               <div
                 className="w-11 h-11 rounded-full flex items-center justify-center text-white shrink-0 shadow-md"
                 style={{ background: 'var(--nhbh-accent)' }}
@@ -311,11 +312,11 @@ export default function HomeView() {
                 <PhoneCall size={19} />
               </div>
               <div>
-                <h2 className="text-base sm:text-lg font-extrabold leading-tight flex items-center gap-1.5 text-[var(--nhbh-primary)]">
-                  <span className="w-2 h-2 rounded-full bg-rose-500 nhbh-live-dot" />
+                <h2 className="text-base sm:text-lg font-extrabold leading-tight flex items-center gap-1.5 text-white drop-shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-rose-400 nhbh-live-dot" />
                   <span>Request a Call-back</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500">
+                <p className="text-xs sm:text-sm text-white/85">
                   Our team will get back to you soon.
                 </p>
               </div>
@@ -324,7 +325,7 @@ export default function HomeView() {
             <div className="relative">
               <User
                 size={16}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/80"
               />
               <input
                 type="text"
@@ -332,23 +333,31 @@ export default function HomeView() {
                 placeholder="Full Name"
                 value={callbackForm.name}
                 onChange={(e) => setCallbackForm({ ...callbackForm, name: e.target.value })}
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/55 backdrop-blur-md border border-white/60 text-slate-900 placeholder-slate-600 text-sm font-medium focus:outline-none focus:bg-white/85 focus:border-[var(--nhbh-primary)] transition-colors"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/30 text-white placeholder-white/75 text-sm font-medium focus:outline-none focus:bg-white/25 focus:border-white transition-colors"
               />
             </div>
 
             <div className="relative">
               <Phone
                 size={16}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/80"
               />
               <input
                 type="tel"
+                inputMode="numeric"
                 required
                 minLength={10}
-                placeholder="Phone Number"
+                maxLength={10}
+                pattern="[0-9]{10}"
+                placeholder="10-Digit Phone Number"
                 value={callbackForm.phone}
-                onChange={(e) => setCallbackForm({ ...callbackForm, phone: e.target.value })}
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/55 backdrop-blur-md border border-white/60 text-slate-900 placeholder-slate-600 text-sm font-medium focus:outline-none focus:bg-white/85 focus:border-[var(--nhbh-primary)] transition-colors"
+                onChange={(e) =>
+                  setCallbackForm({
+                    ...callbackForm,
+                    phone: e.target.value.replace(/\D/g, '').slice(0, 10),
+                  })
+                }
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/30 text-white placeholder-white/75 text-sm font-medium focus:outline-none focus:bg-white/25 focus:border-white transition-colors"
               />
             </div>
 
@@ -366,11 +375,13 @@ export default function HomeView() {
     </motion.div>
   );
 
+  const statIcons = [HeartPulse, BedDouble, Stethoscope, ShieldCheck];
+
   return (
     <div>
-      {/* 1. CRYSTAL-CLEAR VIDEO HERO WITH LEFT-OVERLAY FORM ON DESKTOP */}
+      {/* 1. FULL-SCREEN EDGE-TO-EDGE VIDEO HERO (ADAPTS TO ANY VIEWPORT HEIGHT) */}
       <section
-        className="relative w-full h-[64vh] min-h-[470px] sm:h-[66vh] sm:min-h-[500px] lg:h-[580px] lg:min-h-[560px] overflow-hidden"
+        className="relative w-full h-[calc(100svh-88px)] min-h-[520px] overflow-hidden"
         style={{ backgroundColor: 'var(--nhbh-primary-dark)' }}
       >
         <video
@@ -381,57 +392,113 @@ export default function HomeView() {
           preload="auto"
           onCanPlay={() => setVideoReady(true)}
           onPlaying={() => setVideoReady(true)}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-            videoReady ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute inset-0 w-full h-full object-cover object-center scale-[1.03] transition-opacity duration-500 ${videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
         >
           <source src={siteConfig.hero.videoUrl} type="video/mp4" />
           <source src={siteConfig.hero.fallbackVideoUrl} type="video/quicktime" />
         </video>
 
-        {/* Subtle left/bottom vignette */}
+        {/* Subtle left/bottom gradient for crisp contrast without hiding video */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to right, rgba(9, 26, 44, 0.45) 0%, transparent 55%)',
+              'linear-gradient(to right, rgba(14, 25, 31, 0.35) 0%, transparent 55%), linear-gradient(to top, rgba(14, 25, 31, 0.45) 0%, transparent 35%)',
           }}
         />
 
-        {/* Desktop: Glassmorphic Call-back Card on Left Side of Video */}
+        {/* Desktop: Transparent Glass Call-back Card on Left Side of Video */}
         <div className="nhbh-container relative z-10 h-full hidden lg:flex items-center">
+          {callbackCard}
+        </div>
+
+        {/* Mobile/Tablet: Transparent Glass Call-back Card at Bottom of Full-Screen Video */}
+        <div className="lg:hidden absolute inset-x-0 bottom-5 z-20 px-4">
           {callbackCard}
         </div>
       </section>
 
-      {/* 2. MOBILE/TABLET OVERLAPPING CALL-BACK CARD + STATS BELOW */}
-      <section className="relative z-20 -mt-12 sm:-mt-16 lg:mt-0 pt-0 lg:pt-8 pb-10 bg-white border-b border-slate-100">
-        <div className="nhbh-container space-y-8">
-          {/* Mobile/Tablet only: Overlapping Call-back Card */}
-          <div className="lg:hidden">{callbackCard}</div>
-
-          {/* Stats Grid Cleanly Below */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {statsList.map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: i * 0.06, ease: EASE_FLUID }}
-                whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                className="p-4 sm:p-5 rounded-2xl bg-[var(--nhbh-surface)] border border-slate-200/70 hover:border-slate-300 hover:shadow-md transition-all"
-              >
-                <div
-                  className="text-xl sm:text-2xl font-extrabold"
-                  style={{ color: i % 2 === 0 ? 'var(--nhbh-primary)' : 'var(--nhbh-accent)' }}
+      {/* 2. EMERGENCY READINESS STRIP + CLEAN DIVIDED STATS BAR (EXACT NHBH LOGO COLORS) */}
+      <section className="bg-white border-b border-slate-100">
+        {/* Top Emergency Command Banner */}
+        <div
+          className="text-white py-5 sm:py-6"
+          style={{
+            background: 'linear-gradient(90deg, #22265E 0%, #384090 58%, #E83038 100%)',
+          }}
+        >
+          <div className="nhbh-container flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-extrabold">
+                  <HeartPulse size={18} className="text-rose-200 shrink-0" />
+                  <span>24×7 Advanced Heart &amp; Acute Stroke Care</span>
+                </span>
+                <span
+                  className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md text-white"
+                  style={{ background: '#E83038' }}
                 >
-                  <AnimatedStatValue value={stat.value} />
-                </div>
-                <div className="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">{stat.label}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{stat.sub}</div>
-              </motion.div>
-            ))}
+                  ALWAYS READY
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-indigo-100/95 max-w-3xl">
+                NIMS Heart &amp; Brain Hospital (NHBH), Raja Park, Jaipur • Cath Lab, Neuro-ICU &amp; Trauma team ready for immediate life-saving response.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href={siteConfig.contact.emergencyTel}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white shadow-md hover:opacity-95 transition-opacity"
+                style={{ background: '#22265E' }}
+              >
+                <PhoneCall size={14} />
+                <span>24×7 Emergency Care</span>
+              </a>
+              <Link
+                href="/book-appointment"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/15 border border-white/30 text-white hover:bg-white/25 transition-colors"
+              >
+                <Calendar size={14} />
+                <span>Book Consultation</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Clean Divided Stats Bar */}
+        <div className="nhbh-container py-8 sm:py-10">
+          <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xs grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80 overflow-hidden">
+            {statsList.map((stat, i) => {
+              const colors = ['#E83038', '#0284C7', '#0D9488', '#D97706'];
+              const hoverBgs = ['hover:bg-rose-50/50', 'hover:bg-sky-50/50', 'hover:bg-teal-50/50', 'hover:bg-amber-50/50'];
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: i * 0.06, ease: EASE_FLUID }}
+                  className={`py-6 sm:py-8 px-4 text-center transition-colors relative ${hoverBgs[i % hoverBgs.length]}`}
+                >
+                  <div
+                    className="text-3xl sm:text-4xl font-extrabold tracking-tight"
+                    style={{ color: colors[i % colors.length] }}
+                  >
+                    <AnimatedStatValue value={stat.value} />
+                  </div>
+                  <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-slate-700 mt-1.5">
+                    {stat.label}
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">{stat.sub}</div>
+                  <div
+                    className="w-10 h-1 rounded-full mx-auto mt-3 opacity-80"
+                    style={{ background: colors[i % colors.length] }}
+                  />
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -473,9 +540,8 @@ export default function HomeView() {
                   key={cat}
                   type="button"
                   onClick={() => setSpecFilter(cat)}
-                  className={`relative px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                    active ? 'text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-                  }`}
+                  className={`relative px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${active ? 'text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -495,62 +561,62 @@ export default function HomeView() {
             <CardGridShimmer count={6} cols="lg:grid-cols-3" aspect="aspect-[16/10]" />
           ) : (
             <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence mode="popLayout">
-              {filteredSpecs.map((spec) => (
-                <motion.div
-                  key={spec.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 8 }}
-                  transition={{ duration: 0.35, ease: EASE_FLUID }}
-                  whileHover={{ y: -4, transition: { duration: 0.22 } }}
-                >
-                  <Link
-                    href={`/specialities/${spec.id}`}
-                    className="group h-full bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+              <AnimatePresence mode="popLayout">
+                {filteredSpecs.map((spec) => (
+                  <motion.div
+                    key={spec.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95, y: 8 }}
+                    transition={{ duration: 0.35, ease: EASE_FLUID }}
+                    whileHover={{ y: -4, transition: { duration: 0.22 } }}
                   >
-                    <div>
-                      <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-                        <img
-                          src={spec.image || '/images/hero-poster.png'}
-                          alt={spec.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        {spec.badge && (
-                          <span className="absolute top-3 left-3 bg-[#0F2942]/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm">
-                            {spec.badge}
+                    <Link
+                      href={`/specialities/${spec.id}`}
+                      className="group h-full bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                          <img
+                            src={spec.image || '/images/hero-poster.png'}
+                            alt={spec.name}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          {spec.badge && (
+                            <span className="absolute top-3 left-3 bg-[#0F2942]/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm">
+                              {spec.badge}
+                            </span>
+                          )}
+                          <span className="absolute top-3 right-3 bg-white/95 text-[var(--nhbh-accent)] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                            {spec.tag || 'Clinical'}
                           </span>
-                        )}
-                        <span className="absolute top-3 right-3 bg-white/95 text-[var(--nhbh-accent)] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
-                          {spec.tag || 'Clinical'}
+                        </div>
+                        <div className="p-6">
+                          <h3 className="text-lg font-extrabold text-[var(--nhbh-primary)] group-hover:text-[var(--nhbh-accent)] transition-colors mb-2 leading-snug">
+                            {spec.name}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                            {spec.shortDesc}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                        <span>{spec.category}</span>
+                        <span
+                          className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                          style={{ color: 'var(--nhbh-accent)' }}
+                        >
+                          Explore <ArrowRight size={14} />
                         </span>
                       </div>
-                      <div className="p-6">
-                        <h3 className="text-lg font-extrabold text-[var(--nhbh-primary)] group-hover:text-[var(--nhbh-accent)] transition-colors mb-2 leading-snug">
-                          {spec.name}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                          {spec.shortDesc}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
-                      <span>{spec.category}</span>
-                      <span
-                        className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
-                        style={{ color: 'var(--nhbh-accent)' }}
-                      >
-                        Explore <ArrowRight size={14} />
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                    </Link>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           )}
         </div>
       </section>
@@ -667,11 +733,10 @@ export default function HomeView() {
                     key={idx}
                     type="button"
                     onClick={() => setActiveTech(idx)}
-                    className={`relative text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-white/15 border-white/30 shadow-lg'
-                        : 'bg-white/5 border-white/10 hover:bg-white/10'
-                    }`}
+                    className={`relative text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${isSelected
+                      ? 'bg-white/15 border-white/30 shadow-lg'
+                      : 'bg-white/5 border-white/10 hover:bg-white/10'
+                      }`}
                   >
                     {isSelected && (
                       <motion.span
@@ -686,9 +751,8 @@ export default function HomeView() {
                       </span>
                       <ArrowRight
                         size={14}
-                        className={`transition-transform ${
-                          isSelected ? 'translate-x-1 text-white' : 'text-slate-400'
-                        }`}
+                        className={`transition-transform ${isSelected ? 'translate-x-1 text-white' : 'text-slate-400'
+                          }`}
                       />
                     </div>
                     <h3 className="text-base sm:text-lg font-bold text-white">{fac.title}</h3>
@@ -788,9 +852,8 @@ export default function HomeView() {
                     key={tab.id}
                     type="button"
                     onClick={() => setDocFilter(tab.id)}
-                    className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                      docFilter === tab.id ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                    className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${docFilter === tab.id ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                      }`}
                   >
                     {docFilter === tab.id && (
                       <motion.span
@@ -820,91 +883,91 @@ export default function HomeView() {
             <CardGridShimmer count={4} cols="lg:grid-cols-4" aspect="aspect-[4/3]" />
           ) : (
             <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <AnimatePresence mode="popLayout">
-              {filteredDocs.map((doc) => (
-                <motion.div
-                  key={doc.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: 8 }}
-                  transition={{ duration: 0.35, ease: EASE_FLUID }}
-                  className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <Link
-                      href={`/doctors/${doc.id}`}
-                      className="block relative aspect-[4/3] bg-slate-100 overflow-hidden"
-                    >
-                      {doc.image ? (
-                        <img
-                          src={doc.image}
-                          alt={doc.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div
-                          className="w-full h-full flex items-center justify-center text-white text-3xl font-extrabold"
-                          style={{
-                            background:
-                              'linear-gradient(135deg, var(--nhbh-primary) 0%, var(--nhbh-primary-light) 100%)',
-                          }}
-                        >
-                          {doc.name
-                            .replace('Dr. ', '')
-                            .split(' ')
-                            .slice(0, 2)
-                            .map((n) => n[0])
-                            .join('')}
-                        </div>
-                      )}
-                      <span className="absolute top-3 right-3 bg-[#172A34]/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm shadow-xs">
-                        {doc.experience ? doc.experience : doc.department}
-                      </span>
-                    </Link>
-
-                    <div className="p-4 sm:p-5 space-y-2">
-                      <Link href={`/doctors/${doc.id}`} className="block">
-                        <h3
-                          className="text-base font-extrabold leading-snug group-hover:underline"
-                          style={{ color: 'var(--nhbh-accent)' }}
-                        >
-                          {doc.name}
-                        </h3>
+              <AnimatePresence mode="popLayout">
+                {filteredDocs.map((doc) => (
+                  <motion.div
+                    key={doc.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                    transition={{ duration: 0.35, ease: EASE_FLUID }}
+                    className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <Link
+                        href={`/doctors/${doc.id}`}
+                        className="block relative aspect-[4/3] bg-slate-100 overflow-hidden"
+                      >
+                        {doc.image ? (
+                          <img
+                            src={doc.image}
+                            alt={doc.name}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div
+                            className="w-full h-full flex items-center justify-center text-white text-3xl font-extrabold"
+                            style={{
+                              background:
+                                'linear-gradient(135deg, var(--nhbh-primary) 0%, var(--nhbh-primary-light) 100%)',
+                            }}
+                          >
+                            {doc.name
+                              .replace('Dr. ', '')
+                              .split(' ')
+                              .slice(0, 2)
+                              .map((n) => n[0])
+                              .join('')}
+                          </div>
+                        )}
+                        <span className="absolute top-3 right-3 bg-[#172A34]/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-sm shadow-xs">
+                          {doc.experience ? doc.experience : doc.department}
+                        </span>
                       </Link>
-                      <p className="text-xs font-medium text-slate-600 line-clamp-1">
-                        {doc.qualification || doc.designation}
-                      </p>
-                      <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-600">
-                        <Clock size={12} className="text-slate-400 shrink-0" />
-                        <span className="truncate">{doc.timing || 'Mon – Sat: 9:00 AM – 4:00 PM'}</span>
+
+                      <div className="p-4 sm:p-5 space-y-2">
+                        <Link href={`/doctors/${doc.id}`} className="block">
+                          <h3
+                            className="text-base font-extrabold leading-snug group-hover:underline"
+                            style={{ color: 'var(--nhbh-accent)' }}
+                          >
+                            {doc.name}
+                          </h3>
+                        </Link>
+                        <p className="text-xs font-medium text-slate-600 line-clamp-1">
+                          {doc.qualification || doc.designation}
+                        </p>
+                        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-600">
+                          <Clock size={12} className="text-slate-400 shrink-0" />
+                          <span className="truncate">{doc.timing || 'Mon – Sat: 9:00 AM – 4:00 PM'}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 grid grid-cols-2 gap-2">
-                    <Link
-                      href={`/doctors/${doc.id}`}
-                      className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors"
-                    >
-                      <span>Profile</span>
-                      <ArrowRight size={12} />
-                    </Link>
-                    <Link
-                      href="/book-appointment"
-                      className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl text-xs font-bold text-white hover:opacity-95 transition-opacity"
-                      style={{ background: 'var(--nhbh-accent)' }}
-                    >
-                      <MessageCircle size={12} />
-                      <span>Consult</span>
-                    </Link>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 grid grid-cols-2 gap-2">
+                      <Link
+                        href={`/doctors/${doc.id}`}
+                        className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors"
+                      >
+                        <span>Profile</span>
+                        <ArrowRight size={12} />
+                      </Link>
+                      <Link
+                        href="/book-appointment"
+                        className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl text-xs font-bold text-white hover:opacity-95 transition-opacity"
+                        style={{ background: 'var(--nhbh-accent)' }}
+                      >
+                        <MessageCircle size={12} />
+                        <span>Consult</span>
+                      </Link>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           )}
         </div>
       </section>

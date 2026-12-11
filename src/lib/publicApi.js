@@ -20,6 +20,15 @@ export async function fetchPublicDoctorById(id) {
   return res.json();
 }
 
+export async function fetchDoctorSlots(doctorId, date) {
+  const res = await fetch(
+    `${API_BASE}/public/doctor-slots?doctorId=${encodeURIComponent(doctorId)}&date=${encodeURIComponent(date)}`,
+    { cache: 'no-store' }
+  );
+  if (!res.ok) throw new Error('Failed to load doctor slots');
+  return res.json();
+}
+
 export async function fetchPublicSpecialities() {
   const res = await fetch(`${API_BASE}/public/specialities`, { cache: 'no-store' });
   if (!res.ok) throw new Error('Failed to fetch specialities');
@@ -52,6 +61,40 @@ export async function fetchPublicGallery() {
   const res = await fetch(`${API_BASE}/public/gallery`, { cache: 'no-store' });
   if (!res.ok) throw new Error('Failed to fetch gallery');
   return res.json();
+}
+
+export async function fetchPublicHealthPackages() {
+  const res = await fetch(`${API_BASE}/public/health-packages`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Failed to fetch health packages');
+  return res.json();
+}
+
+export async function fetchPublicVacancies() {
+  const res = await fetch(`${API_BASE}/public/vacancies`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Failed to fetch vacancies');
+  return res.json();
+}
+
+export async function submitJobApplication(payload) {
+  const res = await fetch(`${API_BASE}/public/job-applications`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || 'Application submission failed');
+  return data;
+}
+
+export async function submitPackageBooking(payload) {
+  const res = await fetch(`${API_BASE}/public/package-bookings`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || 'Package booking failed');
+  return data;
 }
 
 export async function submitAppointmentRequest(payload) {

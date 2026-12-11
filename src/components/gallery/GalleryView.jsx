@@ -9,6 +9,14 @@ import { CardGridShimmer } from '../ui/ShimmerSkeletons';
 
 const CATEGORIES = ['All', 'Campus & OPD', 'Cath Lab & ICU', 'Events & Leadership'];
 
+function extractYouTubeId(url) {
+  if (!url) return null;
+  const match = String(url).match(
+    /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
 export default function GalleryView() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -88,7 +96,9 @@ export default function GalleryView() {
       ) : (
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
         <AnimatePresence mode="popLayout">
-          {filtered.map((item, idx) => (
+          {filtered.map((item, idx) => {
+            const ytId = item.type === 'video' ? extractYouTubeId(item.src) : null;
+            return (
             <motion.div
               key={item.id}
               layout
@@ -101,14 +111,30 @@ export default function GalleryView() {
               className="group relative cursor-pointer rounded-3xl overflow-hidden bg-slate-900 shadow-sm hover:shadow-2xl border border-slate-200/80 transition-all aspect-[4/3]"
             >
               {item.type === 'video' ? (
-                <video
-                  src={item.src}
-                  muted
-                  loop
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+                ytId ? (
+                  <>
+                    <img
+                      src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <span className="w-14 h-14 rounded-full bg-[#E83038]/95 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                        <Play size={24} className="ml-0.5 fill-white" />
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <video
+                    src={item.src}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                )
               ) : (
                 <img
                   src={item.src}
@@ -150,7 +176,8 @@ export default function GalleryView() {
                 )}
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </AnimatePresence>
       </motion.div>
       )}
@@ -200,7 +227,17 @@ export default function GalleryView() {
               )}
 
               {activeItem.type === 'video' ? (
-                <video src={activeItem.src} controls autoPlay className="w-full max-h-[75vh] bg-black" />
+                extractYouTubeId(activeItem.src) ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${extractYouTubeId(activeItem.src)}?autoplay=1&rel=0`}
+                    title={activeItem.title}
+                    className="w-full aspect-video max-h-[75vh] bg-black border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video src={activeItem.src} controls autoPlay className="w-full max-h-[75vh] bg-black" />
+                )
               ) : (
                 <img
                   src={activeItem.src}

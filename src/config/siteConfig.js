@@ -14,15 +14,15 @@ export const siteConfig = {
     domain: 'https://www.nhbhhospital.com',
   },
 
-  // Refined Medical Luxury Palette (Matched to DBST + NHBH Logo)
+  // Exact NHBH Logo Palette (#384090 Indigo + #E83038 Heart Red)
   theme: {
-    primary: '#172A34',
-    primaryDark: '#0E191F',
-    primaryLight: '#244252',
-    accent: '#C83220',
-    accentDark: '#9E2417',
+    primary: '#384090',
+    primaryDark: '#22265E',
+    primaryLight: '#4A53AD',
+    accent: '#E83038',
+    accentDark: '#C4222A',
     teal: '#0D9488',
-    surface: '#F7F9FA',
+    surface: '#F7F8FC',
     ink: '#0F172A',
     muted: '#475569',
   },
@@ -69,6 +69,7 @@ export const siteConfig = {
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
     { label: 'Specialities', href: '/specialities' },
+    { label: 'Health Packages', href: '/health-packages' },
     { label: 'Doctors', href: '/doctors' },
     { label: 'News', href: '/news' },
     { label: 'Gallery', href: '/gallery' },

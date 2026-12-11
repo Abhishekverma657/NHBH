@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  /* Refined Medical Luxury Palette (Matched to DBST + NHBH Logo) */
-  --nhbh-primary: #172A34;
-  --nhbh-primary-dark: #0E191F;
-  --nhbh-primary-light: #244252;
-  --nhbh-accent: #C83220;
-  --nhbh-accent-dark: #9E2417;
+  /* Exact NHBH Logo Palette (#384090 Indigo + #E83038 Heart Red) */
+  --nhbh-primary: #384090;
+  --nhbh-primary-dark: #22265E;
+  --nhbh-primary-light: #4A53AD;
+  --nhbh-accent: #E83038;
+  --nhbh-accent-dark: #C4222A;
   --nhbh-teal: #0D9488;
   --nhbh-gold: #E5B64A;
-  --nhbh-surface: #F7F9FA;
+  --nhbh-surface: #F7F8FC;
   --nhbh-ink: #0F172A;
   --nhbh-muted: #475569;
   --nhbh-border: #E2E8F0;
@@ -31,11 +31,11 @@ body {
 
 .nhbh-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(1rem, 3vw, 2.5rem);
-  padding-right: clamp(1rem, 3vw, 2.5rem);
+  padding-left: clamp(1rem, 2.5vw, 3.5rem);
+  padding-right: clamp(1rem, 2.5vw, 3.5rem);
 }
 
 /* Subtle medical grid texture for advanced clinical sections */

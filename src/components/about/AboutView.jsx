@@ -16,9 +16,13 @@ import {
   Microscope,
   PhoneCall,
   Calendar,
+  Eye,
+  History,
+  Users,
+  Trophy,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
-import { chairmanData } from '../../data/hospitalData';
+import { chairmanData, aboutHospitalData } from '../../data/hospitalData';
 import { FadeInUp, EASE_FLUID } from '../motion/SmoothMotion';
 
 const HONORS_TABS = [
@@ -51,32 +55,34 @@ export default function AboutView() {
 
   return (
     <div>
-      {/* 1. EXECUTIVE SPLIT HERO BANNER */}
-      <section
-        className="py-14 sm:py-20 text-white relative overflow-hidden nhbh-grid-dark"
-        style={{ background: 'linear-gradient(135deg, var(--nhbh-primary-dark) 0%, var(--nhbh-primary) 100%)' }}
-      >
-        <div className="nhbh-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      {/* 1. EXECUTIVE HERO BANNER */}
+      <section className="relative py-10 sm:py-14 lg:py-16 text-white overflow-hidden">
+        <img
+          src={aboutHospitalData.bannerImage}
+          alt="NIMS Heart and Brain Hospital (NHBH), Jaipur"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div className="nhbh-container relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: EASE_FLUID }}
-            className="lg:col-span-7 space-y-4"
+            transition={{ duration: 0.5, ease: EASE_FLUID }}
+            className="w-full space-y-3.5"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-amber-300">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 border border-white/25 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">
               About {siteConfig.brand.shortName} • {siteConfig.brand.unitOf}
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.12] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.14] tracking-tight drop-shadow-sm">
               Dedicated to Saving Hearts &amp; Healing Minds with Precision.
             </h1>
-            <p className="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+            <p className="text-slate-100 text-sm sm:text-base lg:text-lg leading-relaxed max-w-4xl drop-shadow-sm">
               {siteConfig.brand.fullName} is a specialized quaternary care institute engineered for
               rapid cardiac, neurological, and critical care interventions across Rajasthan and Northern India.
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/book-appointment"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white shadow-lg hover:opacity-95 transition-opacity"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-lg hover:opacity-95 transition-opacity"
                 style={{ background: 'var(--nhbh-accent)' }}
               >
                 <Calendar size={16} />
@@ -84,41 +90,196 @@ export default function AboutView() {
               </Link>
               <Link
                 href="/specialities"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/15 border border-white/30 text-white hover:bg-white/25 transition-colors"
               >
                 <span>Explore Departments</span>
                 <ArrowRight size={15} />
               </Link>
             </div>
           </motion.div>
+        </div>
+      </section>
 
-          {/* Right Quick Trust Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: EASE_FLUID }}
-            className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5"
-          >
-            {[
-              { value: '24×7 Readiness', desc: 'STEMI Heart & Acute Stroke Command Centre' },
-              { value: '350+ Dedicated Beds', desc: 'Cardiac ICU, Neuro-ICU & Modular OTs' },
-              { value: 'NABH Quality Care', desc: 'Evidence-based clinical safety & transparent care' },
-            ].map((item) => (
-              <div
-                key={item.value}
-                className="p-4 sm:p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15"
+      {/* 1B. OUR VISION & COMPASSIONATE CARE */}
+      <section className="py-8 sm:py-11 bg-white border-b border-slate-100">
+        <div className="nhbh-container space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <FadeInUp className="space-y-4">
+              <span
+                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest"
+                style={{ color: 'var(--nhbh-accent)' }}
               >
-                <div className="text-sm sm:text-base font-extrabold text-amber-300">{item.value}</div>
-                <div className="text-xs sm:text-sm text-slate-200 mt-0.5">{item.desc}</div>
+                <Eye size={15} />
+                <span>{aboutHospitalData.vision.title}</span>
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+                {aboutHospitalData.vision.subtitle}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {aboutHospitalData.vision.description}
+              </p>
+            </FadeInUp>
+
+            <FadeInUp delay={0.08}>
+              <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-slate-100">
+                <img
+                  src={aboutHospitalData.vision.image}
+                  alt={aboutHospitalData.vision.title}
+                  className="w-full h-64 sm:h-80 object-cover"
+                />
               </div>
-            ))}
-          </motion.div>
+            </FadeInUp>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <FadeInUp className="order-2 lg:order-1">
+              <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-slate-100">
+                <img
+                  src={aboutHospitalData.resilience.image}
+                  alt={aboutHospitalData.resilience.title}
+                  className="w-full h-64 sm:h-80 object-cover"
+                />
+              </div>
+            </FadeInUp>
+
+            <FadeInUp delay={0.08} className="order-1 lg:order-2 space-y-4">
+              <span
+                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest"
+                style={{ color: 'var(--nhbh-primary)' }}
+              >
+                <HeartPulse size={15} />
+                <span>Patient-First Philosophy</span>
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+                {aboutHospitalData.resilience.title}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {aboutHospitalData.resilience.description}
+              </p>
+            </FadeInUp>
+          </div>
+        </div>
+      </section>
+
+      {/* 1C. OUR JOURNEY OF CARE AND INNOVATION (PATH TIMELINE) */}
+      <section className="py-8 sm:py-11 overflow-hidden" style={{ background: 'var(--nhbh-surface)' }}>
+        <div className="nhbh-container space-y-8">
+          <div className="max-w-2xl">
+            <span
+              className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest"
+              style={{ color: 'var(--nhbh-accent)' }}
+            >
+              <History size={15} />
+              <span>Our Legacy</span>
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-1">
+              Our Journey of Care and Innovation
+            </h2>
+          </div>
+
+          {/* Desktop Horizontal Journey Path */}
+          <div className="hidden md:block relative pt-4">
+            {/* Continuous Horizontal Path Line */}
+            <div
+              className="absolute top-[38px] left-[16.66%] right-[16.66%] h-1 rounded-full"
+              style={{
+                background:
+                  'linear-gradient(90deg, var(--nhbh-primary) 0%, var(--nhbh-accent) 50%, var(--nhbh-primary-dark) 100%)',
+              }}
+            />
+
+            <div className="grid grid-cols-3 gap-8 relative z-10">
+              {aboutHospitalData.history.map((milestone, idx) => {
+                const nodeColor =
+                  idx === 1
+                    ? 'var(--nhbh-accent)'
+                    : idx === 2
+                      ? 'var(--nhbh-primary-dark)'
+                      : 'var(--nhbh-primary)';
+
+                return (
+                  <FadeInUp key={milestone.period} delay={idx * 0.08} className="flex flex-col items-center">
+                    {/* Path Node Circle */}
+                    <div
+                      className="w-14 h-14 rounded-full border-4 border-white shadow-lg flex items-center justify-center text-white font-extrabold text-sm tracking-wider"
+                      style={{ background: nodeColor }}
+                    >
+                      0{idx + 1}
+                    </div>
+
+                    {/* Vertical Connector Stem */}
+                    <div
+                      className="w-0.5 h-6"
+                      style={{ background: nodeColor }}
+                    />
+
+                    {/* Milestone Card */}
+                    <div className="w-full h-full bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all space-y-3 text-center">
+                      <span
+                        className="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold text-white"
+                        style={{ background: nodeColor }}
+                      >
+                        {milestone.period}
+                      </span>
+                      <h3 className="text-xl font-extrabold text-slate-900">{milestone.title}</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">{milestone.description}</p>
+                    </div>
+                  </FadeInUp>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Mobile Vertical Journey Path */}
+          <div className="md:hidden relative pl-10 space-y-7">
+            {/* Continuous Vertical Path Line */}
+            <div
+              className="absolute left-[19px] top-4 bottom-4 w-1 rounded-full"
+              style={{
+                background:
+                  'linear-gradient(180deg, var(--nhbh-primary) 0%, var(--nhbh-accent) 50%, var(--nhbh-primary-dark) 100%)',
+              }}
+            />
+
+            {aboutHospitalData.history.map((milestone, idx) => {
+              const nodeColor =
+                idx === 1
+                  ? 'var(--nhbh-accent)'
+                  : idx === 2
+                    ? 'var(--nhbh-primary-dark)'
+                    : 'var(--nhbh-primary)';
+
+              return (
+                <FadeInUp key={milestone.period} delay={idx * 0.06} className="relative">
+                  {/* Path Node Circle */}
+                  <div
+                    className="absolute -left-10 top-5 w-10 h-10 rounded-full border-4 border-white shadow-md flex items-center justify-center text-white font-extrabold text-xs"
+                    style={{ background: nodeColor }}
+                  >
+                    0{idx + 1}
+                  </div>
+
+                  {/* Milestone Card */}
+                  <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+                    <span
+                      className="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold text-white"
+                      style={{ background: nodeColor }}
+                    >
+                      {milestone.period}
+                    </span>
+                    <h3 className="text-lg font-extrabold text-slate-900">{milestone.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{milestone.description}</p>
+                  </div>
+                </FadeInUp>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* 2. FOUNDER & CHANCELLOR EXECUTIVE SPOTLIGHT */}
-      <section className="py-14 sm:py-20 bg-white">
-        <div className="nhbh-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <section className="py-8 sm:py-11 bg-white">
+        <div className="nhbh-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Sticky Portrait Card on Desktop, Full-width Clean on Mobile */}
           <FadeInUp className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-50">
@@ -196,8 +357,8 @@ export default function AboutView() {
       </section>
 
       {/* 3. ACADEMIC EXCELLENCE & GLOBAL HONORS (RESPONSIVE TABS ON MOBILE + BENTO ON DESKTOP) */}
-      <section className="py-14 sm:py-20 bg-[#FDFBF7] border-y border-slate-200/80">
-        <div className="nhbh-container space-y-10">
+      <section className="py-8 sm:py-11 bg-[#FDFBF7] border-y border-slate-200/80">
+        <div className="nhbh-container space-y-7">
           <FadeInUp className="text-center max-w-2xl mx-auto">
             <span
               className="text-xs font-extrabold uppercase tracking-widest"
@@ -306,9 +467,89 @@ export default function AboutView() {
         </div>
       </section>
 
+      {/* 3B. COMMUNITY IMPACT & AWARDS */}
+      <section className="py-8 sm:py-11 bg-white border-t border-slate-100">
+        <div className="nhbh-container space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <FadeInUp className="lg:col-span-6">
+              <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-slate-100">
+                <img
+                  src={aboutHospitalData.communityImpact.image}
+                  alt={aboutHospitalData.communityImpact.title}
+                  className="w-full h-64 sm:h-80 object-cover"
+                />
+              </div>
+            </FadeInUp>
+
+            <FadeInUp delay={0.08} className="lg:col-span-6 space-y-5">
+              <span
+                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest"
+                style={{ color: 'var(--nhbh-accent)' }}
+              >
+                <Users size={15} />
+                <span>Community Outreach</span>
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+                {aboutHospitalData.communityImpact.title}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {aboutHospitalData.communityImpact.description}
+              </p>
+              <ul className="space-y-2.5">
+                {aboutHospitalData.communityImpact.initiatives.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm font-semibold text-slate-800">
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </FadeInUp>
+          </div>
+
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span
+                  className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest"
+                  style={{ color: 'var(--nhbh-primary)' }}
+                >
+                  <Trophy size={15} />
+                  <span>Recognized for Excellence</span>
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                  Awards &amp; Accreditations
+                </h2>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {aboutHospitalData.awards.map((award, idx) => {
+                const awardColors = ['#D97706', '#0D9488', '#384090'];
+                const awardBgs = ['bg-amber-50/60 border-amber-200/70', 'bg-teal-50/60 border-teal-200/70', 'bg-indigo-50/60 border-indigo-200/70'];
+                return (
+                <div
+                  key={award.title}
+                  className={`rounded-2xl p-6 border hover:bg-white hover:shadow-md transition-all space-y-2 ${awardBgs[idx % awardBgs.length]}`}
+                >
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-3"
+                    style={{ background: awardColors[idx % awardColors.length] }}
+                  >
+                    <Award size={20} />
+                  </div>
+                  <h3 className="text-base font-extrabold text-slate-900 leading-snug">{award.title}</h3>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{award.body}</p>
+                </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4. CLINICAL PILLARS & CTA */}
-      <section className="py-14 sm:py-20" style={{ background: 'var(--nhbh-surface)' }}>
-        <div className="nhbh-container space-y-10">
+      <section className="py-8 sm:py-11" style={{ background: 'var(--nhbh-surface)' }}>
+        <div className="nhbh-container space-y-7">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
@@ -328,6 +569,7 @@ export default function AboutView() {
               },
             ].map((item, idx) => {
               const Icon = item.icon;
+              const pillarColors = ['#E83038', '#384090', '#0D9488'];
               return (
                 <div
                   key={idx}
@@ -335,7 +577,7 @@ export default function AboutView() {
                 >
                   <div
                     className="w-12 h-12 rounded-2xl flex items-center justify-center text-white"
-                    style={{ background: idx === 1 ? 'var(--nhbh-accent)' : 'var(--nhbh-primary)' }}
+                    style={{ background: pillarColors[idx % pillarColors.length] }}
                   >
                     <Icon size={24} />
                   </div>

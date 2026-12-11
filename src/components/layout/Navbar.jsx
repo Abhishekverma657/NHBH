@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
-import { PhoneCall, Calendar, Menu, X, MapPin, Clock, Navigation } from 'lucide-react';
+import { PhoneCall, Calendar, Menu, X, MapPin, Clock, Briefcase } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 
 export default function Navbar() {
@@ -60,16 +60,14 @@ export default function Navbar() {
               <MapPin size={13} className="text-rose-400" />
               <span>B28, 29, Govind Marg, Raja Park, Jaipur</span>
             </a>
-            <a
-              href={siteConfig.contact.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] transition-colors"
-              title="Open in Google Maps"
+            <Link
+              href="/careers"
+              className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] transition-colors"
+              title="Careers & Current Openings at NHBH"
             >
-              <Navigation size={11} className="text-amber-300" />
-              <span>Google Maps</span>
-            </a>
+              <Briefcase size={11} className="text-amber-300" />
+              <span>Careers</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -131,15 +129,8 @@ export default function Navbar() {
             </div>
           </LayoutGroup>
 
-          {/* Right CTA Buttons */}
+          {/* Right CTA Button */}
           <div className="hidden lg:flex items-center gap-2.5">
-            <a
-              href={siteConfig.contact.opdTel}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold border border-slate-200 text-slate-700 hover:border-[var(--nhbh-primary)] hover:text-[var(--nhbh-primary)] transition-colors"
-            >
-              <PhoneCall size={15} />
-              <span>{siteConfig.contact.opdPhone}</span>
-            </a>
             <Link
               href="/book-appointment"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white shadow-sm hover:opacity-95 transition-all"
